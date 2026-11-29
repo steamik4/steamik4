@@ -688,6 +688,39 @@
             line-height: 1.6;
         }
 
+        .history-item a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(127, 209, 255, .45);
+        }
+
+        .history-item a:hover { color: var(--text); }
+
+        .term-title {
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--accent);
+            opacity: .85;
+            margin: 2px 0 7px;
+        }
+
+        .term-grid {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 3px 14px;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+
+        .term-grid .k { color: var(--accent); }
+
+        .term-grid .v {
+            color: var(--text);
+            word-break: break-word;
+            min-width: 0;
+        }
+
         .console-input-line {
             display: flex;
             align-items: center;
@@ -1192,6 +1225,8 @@
                     <button class="cmd-chip" type="button" data-cmd="about">about</button>
                     <button class="cmd-chip" type="button" data-cmd="theme">theme</button>
                     <button class="cmd-chip" type="button" data-cmd="clear">clear</button>
+                    <button class="cmd-chip" type="button" data-cmd="neofetch">neofetch</button>
+                    <button class="cmd-chip" type="button" data-cmd="links">links</button>
                     <button class="cmd-chip" type="button" data-cmd="sudo">sudo</button>
                 </div>
             </div>
@@ -1439,8 +1474,114 @@ Python, FastAPI & Automations`;
             }
         }
 
-        // Терминал: выполнение команд
-        let lastCommand = null;
+        // Терминал: команды
+        const TERM_START = Date.now();
+        const inputHistory = [];
+        let histPos = 0;
+        const themeLabel = () => THEMES[themeIndex].label;
+
+        function fmtUptime() {
+            const total = Math.floor((Date.now() - TERM_START) / 1000);
+            const m = Math.floor(total / 60);
+            const h = Math.floor(m / 60);
+            if (h) return `${h} ч ${m % 60} мин`;
+            if (m) return `${m} мин ${total % 60} с`;
+            return `${total} с`;
+        }
+
+        const FILES = {
+            "bio.txt": "Lyshkin, 17. Backend: Python, FastAPI, Docker. Telegram-боты, API, автоматизация. Kali Linux как образ жизни.",
+            "stack.txt": "python fastapi docker git flutter kotlin javascript c++ rust sql html css",
+            "secret.txt": "если ты это читаешь — ты нашёл секрет. попробуй: sudo"
+        };
+
+        const LINKS = [
+            ["Telegram-канал", "https://t.me/+EkeKHs3abK8wOWMy"],
+            ["Покупка звёзд", "https://t.me/lyshkinstars_bot"],
+            ["TikTok", "https://www.tiktok.com/@tertonw"],
+            ["Написать в ЛС", "https://t.me/lyshk1n"]
+        ];
+
+        function helpHTML() {
+            const order = ["about", "whoami", "neofetch", "stack", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "clear", "sudo", "rm"];
+            const rows = order
+                .filter((n) => COMMANDS[n])
+                .map((n) => `<span class="k">${n}</span><span class="v">${COMMANDS[n].d}</span>`)
+                .join("");
+            return `<div class="term-title">Доступные команды</div><div class="term-grid">${rows}</div>`;
+        }
+
+        function neofetchHTML() {
+            const rows = [
+                ["OS", "Lyshkin Bio 2.0"],
+                ["Host", "steamik4.github.io"],
+                ["Shell", "lyshkin-sh"],
+                ["Uptime", fmtUptime()],
+                ["Vibe", themeLabel()],
+                ["Music", isMusicPlaying ? "on" : "off"],
+                ["Stack", "Python · FastAPI · Docker"],
+                ["Resolution", `${window.innerWidth}x${window.innerHeight}`]
+            ].map(([k, v]) => `<span class="k">${k}</span><span class="v">${v}</span>`).join("");
+            return `<div class="term-title">root@lyshkin</div><div class="term-grid">${rows}</div>`;
+        }
+
+        function linksHTML() {
+            const items = LINKS.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a> — ${url.replace("https://", "")}`).join("<br>");
+            return `<div class="term-title">Ссылки</div>${items}`;
+        }
+
+        function themeCmd(args) {
+            const arg = args.join(" ");
+            if (!arg) {
+                themeToggle.click();
+                return `Вайб переключен: ${themeLabel()}`;
+            }
+            const idx = themeByName(arg);
+            if (idx === -1) return `Неизвестный вайб: ${arg}. Доступно: cyber, halloween, ny`;
+            applyTheme(idx);
+            return `Вайб: ${THEMES[idx].label}`;
+        }
+
+        function musicCmd() {
+            musicToggle.click();
+            return isMusicPlaying ? "▶ Музыка включена" : "❚❚ Музыка выключена";
+        }
+
+        function catCmd(args) {
+            if (!args.length) return "usage: cat <файл> — например: cat bio.txt";
+            const name = args[0];
+            return FILES[name] ? FILES[name] : `cat: ${name}: такого файла нет. Список: ls`;
+        }
+
+        function sudoCmd() {
+            dangerScreen.classList.add("active");
+            mainContainer.style.filter = "blur(10px)";
+            setTimeout(() => {
+                dangerScreen.classList.remove("active");
+                mainContainer.style.filter = "none";
+            }, 3000);
+            return "Запуск протокола безопасности...";
+        }
+
+        const COMMANDS = {
+            help:     { d: "список команд", run: () => helpHTML() },
+            about:    { d: "инфа о разработчике", run: () => "Lyshkin Bio — высокопроизводительная страница-визитка." },
+            whoami:   { d: "кто ты", run: () => "lyshkin · backend developer · 17 y.o. · Kali Linux" },
+            neofetch: { d: "карточка системы", run: () => neofetchHTML() },
+            stack:    { d: "тех-стек", run: () => "Python · FastAPI · Docker · Git · Flutter · Kotlin · JavaScript · C++ · Rust · SQL · HTML · CSS" },
+            links:    { d: "все ссылки", run: () => linksHTML() },
+            social:   { d: "контакты", run: () => "Telegram: @lyshk1n · канал: t.me/+EkeKHs3abK8wOWMy · TikTok: @tertonw" },
+            theme:    { d: "сменить вайб (theme ny | halloween | cyber)", run: (a) => themeCmd(a) },
+            vibes:    { d: "список вайбов", run: () => "cyber · halloween · ny" },
+            music:    { d: "включить / выключить музыку", run: () => musicCmd() },
+            ls:       { d: "файлы в домашней папке", run: () => Object.keys(FILES).join("   ") },
+            cat:      { d: "прочитать файл (cat bio.txt)", run: (a) => catCmd(a) },
+            echo:     { d: "повторить текст", run: (a) => a.join(" ") },
+            date:     { d: "дата и время", run: () => new Date().toLocaleString("ru-RU") },
+            clear:    { d: "очистить консоль", run: () => { commandHistory.innerHTML = ""; return ""; } },
+            sudo:     { d: "админ-панель", run: () => sudoCmd() },
+            rm:       { d: "а вот это не надо", run: (a) => `rm: отказано. ${a.join(" ") || "-rf /"} — это же мой сайт 🙂` }
+        };
 
         function runCommand(raw) {
             const val = (raw || "").trim();
@@ -1451,60 +1592,78 @@ Python, FastAPI & Automations`;
             itemReq.textContent = "root@lyshkin:~# " + val;
             commandHistory.appendChild(itemReq);
 
-            const itemResp = document.createElement("div");
-            itemResp.className = "history-item resp";
+            const [cmd, ...args] = val.toLowerCase().split(/\s+/);
+            const entry = COMMANDS[cmd];
+            let out = "";
 
-            const lowerVal = val.toLowerCase();
-            const [cmd, ...args] = lowerVal.split(/\s+/);
-
-            if (cmd === "help") {
-                itemResp.innerHTML = "Доступные команды:<br>- about: инфа о разработчике<br>- theme: переключить вайб<br>&nbsp;&nbsp;theme cyber / theme halloween / theme ny<br>- clear: очистить консоль<br>- sudo: админ панель";
-            } else if (cmd === "about") {
-                itemResp.textContent = "Lyshkin Bio — высокопроизводительная страница-визитка.";
-            } else if (cmd === "theme") {
-                const arg = args.join(" ");
-                if (arg) {
-                    const idx = themeByName(arg);
-                    if (idx === -1) {
-                        itemResp.textContent = `Неизвестный вайб: ${arg}. Доступно: cyber, halloween, ny`;
-                    } else {
-                        applyTheme(idx);
-                        itemResp.textContent = `Вайб: ${THEMES[idx].label}`;
-                    }
-                } else {
-                    themeToggle.click();
-                    itemResp.textContent = `Вайб переключен: ${THEMES[themeIndex].label}`;
-                }
-            } else if (cmd === "clear") {
-                commandHistory.innerHTML = "";
-                itemResp.textContent = "";
-                commandInput.value = "";
-                lastCommand = null;
-                return;
-            } else if (cmd === "sudo") {
-                itemResp.textContent = "Запуск протокола безопасности...";
-                dangerScreen.classList.add("active");
-                mainContainer.style.filter = "blur(10px)";
-                setTimeout(() => {
-                    dangerScreen.classList.remove("active");
-                    mainContainer.style.filter = "none";
-                }, 3000);
+            if (!entry) {
+                out = `Команда не найдена: ${val}. Введите help.`;
             } else {
-                itemResp.textContent = `Команда не найдена: ${val}. Введите help.`;
+                try {
+                    out = entry.run(args) || "";
+                } catch (err) {
+                    out = "Ошибка: " + err.message;
+                }
             }
 
-            commandHistory.appendChild(itemResp);
+            if (out) {
+                const itemResp = document.createElement("div");
+                itemResp.className = "history-item resp";
+                if (/^\s*</.test(out)) itemResp.innerHTML = out;
+                else itemResp.textContent = out;
+                commandHistory.appendChild(itemResp);
+            }
+
             commandInput.value = "";
-            lastCommand = val;
+            inputHistory.push(val);
+            histPos = inputHistory.length;
+            secretConsole.scrollTop = secretConsole.scrollHeight;
+        }
+
+        function autocomplete() {
+            const part = commandInput.value.trim().toLowerCase();
+            if (!part) return;
+            const names = Object.keys(COMMANDS);
+            const matches = names.filter((n) => n.startsWith(part));
+            if (!matches.length) return;
+            if (matches.length === 1) {
+                commandInput.value = matches[0] + " ";
+                return;
+            }
+            let prefix = matches[0];
+            matches.forEach((m) => {
+                while (!m.startsWith(prefix)) prefix = prefix.slice(0, -1);
+            });
+            if (prefix.length > part.length) commandInput.value = prefix;
+
+            const note = document.createElement("div");
+            note.className = "history-item resp";
+            note.textContent = matches.join("   ");
+            commandHistory.appendChild(note);
             secretConsole.scrollTop = secretConsole.scrollHeight;
         }
 
         commandInput.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 runCommand(commandInput.value);
-            } else if (e.key === "ArrowUp" && lastCommand) {
+            } else if (e.key === "ArrowUp") {
                 e.preventDefault();
-                commandInput.value = lastCommand;
+                if (histPos > 0) {
+                    histPos--;
+                    commandInput.value = inputHistory[histPos];
+                }
+            } else if (e.key === "ArrowDown") {
+                e.preventDefault();
+                if (histPos < inputHistory.length - 1) {
+                    histPos++;
+                    commandInput.value = inputHistory[histPos];
+                } else {
+                    histPos = inputHistory.length;
+                    commandInput.value = "";
+                }
+            } else if (e.key === "Tab") {
+                e.preventDefault();
+                autocomplete();
             } else if (e.key === "Escape") {
                 commandInput.blur();
             }
