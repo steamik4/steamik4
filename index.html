@@ -760,6 +760,31 @@
             opacity: .7;
         }
 
+        .snake-again {
+            margin-left: 8px;
+            padding: 3px 9px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--tag-bg);
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 10.5px;
+            cursor: pointer;
+            transition: border-color .18s ease, color .18s ease;
+        }
+
+        .snake-again:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .snake-wrap:focus { outline: none; }
+
+        .snake-wrap:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
         .snake-pad {
             display: none;
             gap: 6px;
@@ -1438,8 +1463,8 @@
 
                 snake_title: "🐍 Змейка", snake_help: "Стрелки / WASD — движение · q — выход",
                 snake_score: "Счёт", snake_best: "Рекорд", snake_start: "Погнали! Собирай ◆ и не бейся о стены.",
-                snake_over: "💀 Игра окончена. Счёт: {s}. Enter — ещё раз, q — выход.",
-                snake_quit: "Вышел из змейки.", snake_new_record: "🏆 Новый рекорд!"
+                snake_over: "💀 Игра окончена. Счёт: {s}. Нажми ↻, чтобы сыграть ещё раз.",
+                snake_quit: "Вышел из змейки.", snake_new_record: "🏆 Новый рекорд!", snake_again: "↻ Ещё раз"
             },
             en: {
                 vibe: "VIBE", music: "MUSIC", on: "ON", off: "OFF",
@@ -1491,8 +1516,8 @@
 
                 snake_title: "🐍 Snake", snake_help: "Arrows / WASD to move · q to quit",
                 snake_score: "Score", snake_best: "Best", snake_start: "Go! Collect ◆ and don't hit the walls.",
-                snake_over: "💀 Game over. Score: {s}. Enter — play again, q — quit.",
-                snake_quit: "Left snake.", snake_new_record: "🏆 New record!"
+                snake_over: "💀 Game over. Score: {s}. Hit ↻ to play again.",
+                snake_quit: "Left snake.", snake_new_record: "🏆 New record!", snake_again: "↻ Again"
             }
         };
 
@@ -1994,11 +2019,12 @@
 
             const wrap = document.createElement("div");
             wrap.className = "snake-wrap";
+            wrap.tabIndex = 0;
             wrap.innerHTML =
                 `<div class="term-title">${t("snake_title")}</div>` +
                 `<div class="snake-hud"><span class="snake-score"></span><span class="snake-best"></span></div>` +
                 `<pre class="snake-board" aria-label="snake"></pre>` +
-                `<div class="snake-hint">${t("snake_help")}</div>` +
+                `<div class="snake-hint">${t("snake_help")} <button class="snake-again" type="button">${t("snake_again")}</button></div>` +
                 `<div class="snake-pad">` +
                 `<button type="button" data-dir="left" aria-label="left">←</button>` +
                 `<button type="button" data-dir="up" aria-label="up">↑</button>` +
@@ -2025,6 +2051,14 @@
             commandInput.readOnly = true;
             commandInput.blur();
 
+            const againBtn = wrap.querySelector(".snake-again");
+            if (againBtn) {
+                againBtn.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    startSnake();
+                });
+            }
+
             wrap.querySelectorAll(".snake-pad button").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     snakeSetDir(btn.dataset.dir);
@@ -2050,7 +2084,8 @@
 
         document.addEventListener("keydown", (e) => {
             if (!SNAKE.active) {
-                if (SNAKE.dead && e.key === "Enter" && !commandInput.value.trim()) {
+                const focusInGame = SNAKE.nodes && SNAKE.nodes.wrap && SNAKE.nodes.wrap.contains(document.activeElement);
+                if (SNAKE.dead && focusInGame && e.key === "Enter") {
                     e.preventDefault();
                     startSnake();
                 }
