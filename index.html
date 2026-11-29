@@ -930,6 +930,122 @@
             border-color: var(--border-strong);
         }
 
+        /* ============ ПРОЕКТЫ ============ */
+        .projects-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 24px 60px -40px rgba(0, 0, 0, .95);
+            transition: background .4s ease, border-color .4s ease;
+        }
+
+        .projects-card h3 {
+            margin: 0 0 14px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .project {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .02);
+            text-decoration: none;
+            color: inherit;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+
+        .project:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            background: var(--button-hover-bg);
+            box-shadow: 0 20px 40px -30px var(--glow-a);
+        }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .project-name {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: -.01em;
+        }
+
+        .project-badge {
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .project-badge.live {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .project-desc {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--muted);
+            flex: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .project-tags span {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--muted);
+            background: var(--tag-bg);
+            border: 1px solid var(--tag-border);
+            border-radius: 7px;
+            padding: 2px 7px;
+        }
+
+        .project-link {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--accent);
+            opacity: .85;
+        }
+
+        .project:hover .project-link { opacity: 1; }
+
+        @media (max-width: 620px) {
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
         /* ============ БОЛЬШИЕ КНОПКИ ============ */
         .main-content {
             display: grid;
@@ -1356,6 +1472,12 @@
             </div>
         </div>
 
+        <!-- Проекты -->
+        <section class="projects-card animate-in ls-anim" id="projects">
+            <h3 data-i18n="projects_title">Проекты</h3>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
         <!-- Кнопки -->
         <main class="main-content">
             <a href="https://t.me/+EkeKHs3abK8wOWMy" target="_blank" rel="noopener" class="big-button animate-in btn-anim-1">
@@ -1429,6 +1551,13 @@
                 danger_sub: "А-я-яй, админ-панель может быть только у Lyshkin!",
                 intro: "Привет!\nТут все обо мне.\nПишу бэкенд, создаю проекты, забираю своё.\nPython, FastAPI & Automations",
 
+                projects_title: "Проекты", badge_live: "live", badge_public: "public",
+                open_site: "открыть сайт", open_repo: "код на GitHub",
+                p_site: "Этот сайт: терминал с командами, три вайба, змейка, RU/EN.",
+                p_mess: "Мессенджер с веб-интерфейсом: бэкенд на Go, история в SQLite.",
+                p_messenger: "Мессенджер на Python: сообщения и история в базе SQLite.",
+                p_proxy: "Прокси-сервер на Python.",
+                cd_projects: "проекты (со скроллом к блоку) — см. ниже",
                 help_title: "Доступные команды",
                 cd_help: "список команд", cd_about: "инфа о разработчике", cd_whoami: "кто ты",
                 cd_neofetch: "карточка системы", cd_stack: "тех-стек", cd_links: "все ссылки",
@@ -1482,6 +1611,13 @@
                 danger_sub: "Ouch — the admin panel belongs to Lyshkin only!",
                 intro: "Hey!\nThis is all about me.\nI write backends, ship projects, take what's mine.\nPython, FastAPI & Automations",
 
+                projects_title: "Projects", badge_live: "live", badge_public: "public",
+                open_site: "open site", open_repo: "code on GitHub",
+                p_site: "This site: command terminal, three vibes, snake game, RU/EN.",
+                p_mess: "Messenger with a web UI: Go backend, SQLite history.",
+                p_messenger: "Python messenger with message history in SQLite.",
+                p_proxy: "Python proxy server.",
+                cd_projects: "projects (scrolls to the block)",
                 help_title: "Available commands",
                 cd_help: "list commands", cd_about: "about the developer", cd_whoami: "who are you",
                 cd_neofetch: "system card", cd_stack: "tech stack", cd_links: "all links",
@@ -1692,6 +1828,7 @@
             langText.textContent = currentLang === "ru" ? "EN" : "RU";
             refreshThemeLabel();
             refreshMusicLabel();
+            renderProjects();
             if (save) {
                 try { localStorage.setItem("lyshkin-lang", currentLang); } catch (e) {}
             }
@@ -1728,8 +1865,56 @@
             ["l_dm", "https://t.me/lyshk1n"]
         ];
 
+        const PROJECTS = [
+            {
+                name: "steamik4",
+                key: "p_site",
+                repo: "https://github.com/steamik4/steamik4",
+                demo: "https://steamik4.github.io/steamik4/",
+                stack: ["HTML", "CSS", "JS"]
+            },
+            {
+                name: "mess",
+                key: "p_mess",
+                repo: "https://github.com/steamik4/mess",
+                stack: ["Go", "SQLite", "HTML"]
+            },
+            {
+                name: "messenger",
+                key: "p_messenger",
+                repo: "https://github.com/steamik4/messenger",
+                stack: ["Python", "SQLite"]
+            },
+            {
+                name: "proxy",
+                key: "p_proxy",
+                repo: "https://github.com/steamik4/proxy",
+                stack: ["Python"]
+            }
+        ];
+
+        function renderProjects() {
+            const grid = document.getElementById("projectsGrid");
+            if (!grid) return;
+            grid.innerHTML = PROJECTS.map((p) => `
+                <a class="project" href="${p.demo || p.repo}" target="_blank" rel="noopener">
+                    <div class="project-top">
+                        <span class="project-name">${p.name}</span>
+                        <span class="project-badge ${p.demo ? "live" : ""}">${t(p.demo ? "badge_live" : "badge_public")}</span>
+                    </div>
+                    <p class="project-desc">${t(p.key)}</p>
+                    <div class="project-tags">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div>
+                    <span class="project-link">${t(p.demo ? "open_site" : "open_repo")} →</span>
+                </a>`).join("");
+        }
+
+        function projectsHTML() {
+            const items = PROJECTS.map((p) => `<a href="${p.repo}" target="_blank" rel="noopener">${p.name}</a> — ${t(p.key)}`).join("<br>");
+            return `<div class="term-title">${t("projects_title")}</div>${items}`;
+        }
+
         function helpHTML() {
-            const order = ["about", "whoami", "neofetch", "stack", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "snake", "clear", "sudo", "rm"];
+            const order = ["about", "whoami", "neofetch", "stack", "projects", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "snake", "clear", "sudo", "rm"];
             const rows = order
                 .filter((n) => COMMANDS[n])
                 .map((n) => `<span class="k">${n}</span><span class="v">${t(COMMANDS[n].d)}</span>`)
@@ -1804,6 +1989,7 @@
             cat:      { d: "cd_cat", run: (a) => catCmd(a) },
             echo:     { d: "cd_echo", run: (a) => a.join(" ") },
             date:     { d: "cd_date", run: () => new Date().toLocaleString(currentLang === "ru" ? "ru-RU" : "en-GB") },
+            projects: { d: "cd_projects", run: () => { const el = document.getElementById("projects"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return projectsHTML(); } },
             snake:    { d: "cd_snake", run: () => startSnake() },
             clear:    { d: "cd_clear", run: () => { stopSnake(true); commandHistory.innerHTML = ""; return ""; } },
             sudo:     { d: "cd_sudo", run: () => sudoCmd() },
