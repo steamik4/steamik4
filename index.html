@@ -721,6 +721,72 @@
             min-width: 0;
         }
 
+        /* ===== ЗМЕЙКА ===== */
+        .secret-console.playing { max-height: 480px; }
+
+        .snake-wrap {
+            margin: 4px 0 8px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, .26);
+        }
+
+        .snake-hud {
+            display: flex;
+            gap: 14px;
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .snake-board {
+            margin: 0;
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.1;
+            color: var(--text);
+            white-space: pre;
+            letter-spacing: 0;
+            user-select: none;
+        }
+
+        .snake-hint {
+            margin-top: 8px;
+            font-size: 10.5px;
+            color: var(--muted);
+            opacity: .7;
+        }
+
+        .snake-pad {
+            display: none;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .snake-pad button {
+            width: 48px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--tag-bg);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .snake-pad button:active {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .snake-pad { display: flex; }
+        }
+
         .console-input-line {
             display: flex;
             align-items: center;
@@ -1075,7 +1141,7 @@
         <div class="danger-content">
             <h1 class="danger-title">🛑 ACCESS DENIED 🛑</h1>
             <p>SECURITY PROTOCOL TRIGGERED</p>
-            <p class="danger-sub">А-я-яй, админ-панель может быть только у Lyshkin!</p>
+            <p class="danger-sub" data-i18n="danger_sub">А-я-яй, админ-панель может быть только у Lyshkin!</p>
             <div class="danger-loader">ACCESS RESTRICTED...</div>
         </div>
     </div>
@@ -1178,7 +1244,7 @@
                     <div class="avatar-badge">🐉</div>
                     <div>
                         <strong>Lyshkin</strong>
-                        <small>backend developer</small>
+                        <small data-i18n="tagline">backend developer</small>
                     </div>
                 </div>
                 <div class="header-controls">
@@ -1189,6 +1255,10 @@
                     <button class="control-btn" id="musicToggle" type="button" aria-label="Включить или выключить музыку">
                         <span>🎵</span>
                         <span id="musicText">МУЗЫКА: ВЫКЛ</span>
+                    </button>
+                    <button class="control-btn" id="langToggle" type="button" aria-label="Switch language">
+                        <span>🌐</span>
+                        <span id="langText">EN</span>
                     </button>
                 </div>
             </div>
@@ -1234,17 +1304,17 @@
 
         <!-- О себе -->
         <div class="bio-card animate-in bio-anim">
-            <h3>About Me</h3>
-            <p>Backend developer. Building high-load systems, Telegram bots, APIs, and automating processes.</p>
+            <h3 data-i18n="about_me">Обо мне</h3>
+            <p data-i18n="bio_text">Пишу бэкенд: высоконагруженные системы, Telegram-боты, API и автоматизацию процессов.</p>
             <div class="skills-tags" style="margin-bottom: 4px;">
-                <span class="info-tag">17 y.o.</span>
-                <span class="info-tag">Backend Dev</span>
-                <span class="info-tag">Gym &amp; Workout</span>
-                <span class="info-tag">In love 🤍</span>
-                <span class="info-tag">Kali Linux 🐉</span>
+                <span class="info-tag" data-i18n="tag_age">17 лет</span>
+                <span class="info-tag" data-i18n="tag_role">Бэкенд</span>
+                <span class="info-tag" data-i18n="tag_gym">Зал и тренировки</span>
+                <span class="info-tag" data-i18n="tag_love">Влюблён 🤍</span>
+                <span class="info-tag" data-i18n="tag_kali">Kali Linux 🐉</span>
             </div>
 
-            <h3>Tech Stack</h3>
+            <h3 data-i18n="tech_stack">Стек</h3>
             <div class="skills-tags">
                 <span>Python</span>
                 <span>FastAPI</span>
@@ -1265,32 +1335,32 @@
         <main class="main-content">
             <a href="https://t.me/+EkeKHs3abK8wOWMy" target="_blank" rel="noopener" class="big-button animate-in btn-anim-1">
                 <div class="button-text">
-                    <h2>Telegram Канал</h2>
-                    <p>Перейти в мой личный канал</p>
+                    <h2 data-i18n="btn_tg">Telegram Канал</h2>
+                    <p data-i18n="btn_tg_sub">Перейти в мой личный канал</p>
                 </div>
                 <div class="button-img"><img src="minion.png" alt="Миньон"></div>
             </a>
 
             <a href="https://t.me/lyshkinstars_bot" target="_blank" rel="noopener" class="big-button animate-in btn-anim-2">
                 <div class="button-text">
-                    <h2>Покупка Звезд в tg</h2>
-                    <p>Бот для быстрого пополнения @Lyshkinstars_bot</p>
+                    <h2 data-i18n="btn_stars">Покупка Звёзд в tg</h2>
+                    <p data-i18n="btn_stars_sub">Бот для быстрого пополнения @Lyshkinstars_bot</p>
                 </div>
                 <div class="button-img"><img src="gengar.png" alt="Звездный бот"></div>
             </a>
 
             <a href="https://www.tiktok.com/@tertonw" target="_blank" rel="noopener" class="big-button animate-in btn-anim-3">
                 <div class="button-text">
-                    <h2>TikTok</h2>
-                    <p>Смотреть новые ролики</p>
+                    <h2 data-i18n="btn_tt">TikTok</h2>
+                    <p data-i18n="btn_tt_sub">Смотреть новые ролики</p>
                 </div>
                 <div class="button-img"><img src="tiktok.png" alt="TikTok"></div>
             </a>
 
             <a href="https://t.me/lyshk1n" target="_blank" rel="noopener" class="big-button animate-in ls-anim">
                 <div class="button-text">
-                    <h2>Написать в ЛС</h2>
-                    <p>Остались вопросы? Свяжись со мной</p>
+                    <h2 data-i18n="btn_dm">Написать в ЛС</h2>
+                    <p data-i18n="btn_dm_sub">Остались вопросы? Свяжись со мной</p>
                 </div>
                 <div class="button-img"><img src="myphoto.png" alt="Мое фото"></div>
             </a>
@@ -1316,8 +1386,146 @@
 
     <!-- Скрипты -->
     <script>
+        // ===== ЯЗЫК =====
+        const I18N = {
+            ru: {
+                vibe: "ВАЙБ", music: "МУЗЫКА", on: "ВКЛ", off: "ВЫКЛ",
+                theme_cyber: "КИБЕР", theme_halloween: "ХЭЛЛОУИН", theme_ny: "НОВЫЙ ГОД",
+                tagline: "backend developer",
+                about_me: "Обо мне", tech_stack: "Стек",
+                bio_text: "Пишу бэкенд: высоконагруженные системы, Telegram-боты, API и автоматизацию процессов.",
+                tag_age: "17 лет", tag_role: "Бэкенд", tag_gym: "Зал и тренировки",
+                tag_love: "Влюблён 🤍", tag_kali: "Kali Linux 🐉",
+                btn_tg: "Telegram Канал", btn_tg_sub: "Перейти в мой личный канал",
+                btn_stars: "Покупка Звёзд в tg", btn_stars_sub: "Бот для быстрого пополнения @Lyshkinstars_bot",
+                btn_tt: "TikTok", btn_tt_sub: "Смотреть новые ролики",
+                btn_dm: "Написать в ЛС", btn_dm_sub: "Остались вопросы? Свяжись со мной",
+                ph_input: "введи команду (help)...",
+                danger_sub: "А-я-яй, админ-панель может быть только у Lyshkin!",
+                intro: "Привет!\nТут все обо мне.\nПишу бэкенд, создаю проекты, забираю своё.\nPython, FastAPI & Automations",
+
+                help_title: "Доступные команды",
+                cd_help: "список команд", cd_about: "инфа о разработчике", cd_whoami: "кто ты",
+                cd_neofetch: "карточка системы", cd_stack: "тех-стек", cd_links: "все ссылки",
+                cd_social: "контакты", cd_theme: "сменить вайб (theme ny | halloween | cyber)",
+                cd_vibes: "список вайбов", cd_music: "включить / выключить музыку",
+                cd_ls: "файлы в домашней папке", cd_cat: "прочитать файл (cat bio.txt)",
+                cd_echo: "повторить текст", cd_date: "дата и время", cd_clear: "очистить консоль",
+                cd_sudo: "админ-панель", cd_rm: "а вот это не надо", cd_snake: "сыграть в змейку 🐍",
+
+                nf_title: "root@lyshkin", nf_os: "ОС", nf_host: "Хост", nf_shell: "Шелл",
+                nf_uptime: "Аптайм", nf_vibe: "Вайб", nf_music: "Музыка", nf_stack: "Стек", nf_res: "Разрешение",
+                os_name: "Lyshkin Bio 2.0",
+                uptime_s: "{s} с", uptime_ms: "{m} мин {s} с", uptime_hms: "{h} ч {m} мин",
+                links_title: "Ссылки", l_channel: "Telegram-канал", l_stars: "Покупка звёзд",
+                l_tt: "TikTok", l_dm: "Написать в ЛС",
+
+                about_out: "Lyshkin Bio — высокопроизводительная страница-визитка.",
+                whoami_out: "lyshkin · backend developer · 17 лет · Kali Linux",
+                social_out: "Telegram: @lyshk1n · канал: t.me/+EkeKHs3abK8wOWMy · TikTok: @tertonw",
+                vibes_out: "cyber · halloween · ny",
+                music_on: "▶ Музыка включена", music_off: "❚❚ Музыка выключена",
+                theme_set: "Вайб: {v}", theme_cycled: "Вайб переключен: {v}",
+                theme_unknown: "Неизвестный вайб: {a}. Доступно: cyber, halloween, ny",
+                unknown_cmd: "Команда не найдена: {v}. Введите help.",
+                cat_usage: "usage: cat <файл> — например: cat bio.txt",
+                cat_missing: "cat: {n}: такого файла нет. Список: ls",
+                sudo_out: "Запуск протокола безопасности...",
+                rm_out: "rm: отказано. {a} — это же мой сайт 🙂",
+                file_bio: "Lyshkin, 17. Backend: Python, FastAPI, Docker. Telegram-боты, API, автоматизация. Kali Linux как образ жизни.",
+                file_stack: "python fastapi docker git flutter kotlin javascript c++ rust sql html css",
+                file_secret: "если ты это читаешь — ты нашёл секрет. попробуй: sudo",
+
+                snake_title: "🐍 Змейка", snake_help: "Стрелки / WASD — движение · q — выход",
+                snake_score: "Счёт", snake_best: "Рекорд", snake_start: "Погнали! Собирай ◆ и не бейся о стены.",
+                snake_over: "💀 Игра окончена. Счёт: {s}. Enter — ещё раз, q — выход.",
+                snake_quit: "Вышел из змейки.", snake_new_record: "🏆 Новый рекорд!"
+            },
+            en: {
+                vibe: "VIBE", music: "MUSIC", on: "ON", off: "OFF",
+                theme_cyber: "CYBER", theme_halloween: "HALLOWEEN", theme_ny: "NEW YEAR",
+                tagline: "backend developer",
+                about_me: "About me", tech_stack: "Tech stack",
+                bio_text: "I build backends: high-load systems, Telegram bots, APIs and process automation.",
+                tag_age: "17 y.o.", tag_role: "Backend dev", tag_gym: "Gym & workout",
+                tag_love: "In love 🤍", tag_kali: "Kali Linux 🐉",
+                btn_tg: "Telegram Channel", btn_tg_sub: "Join my personal channel",
+                btn_stars: "Buy Stars in TG", btn_stars_sub: "Fast top-up bot @Lyshkinstars_bot",
+                btn_tt: "TikTok", btn_tt_sub: "Watch my new videos",
+                btn_dm: "Direct message", btn_dm_sub: "Got questions? Reach out",
+                ph_input: "type a command (help)...",
+                danger_sub: "Ouch — the admin panel belongs to Lyshkin only!",
+                intro: "Hey!\nThis is all about me.\nI write backends, ship projects, take what's mine.\nPython, FastAPI & Automations",
+
+                help_title: "Available commands",
+                cd_help: "list commands", cd_about: "about the developer", cd_whoami: "who are you",
+                cd_neofetch: "system card", cd_stack: "tech stack", cd_links: "all links",
+                cd_social: "contacts", cd_theme: "switch the vibe (theme ny | halloween | cyber)",
+                cd_vibes: "list vibes", cd_music: "music on / off",
+                cd_ls: "files in home folder", cd_cat: "read a file (cat bio.txt)",
+                cd_echo: "repeat text", cd_date: "date and time", cd_clear: "clear the console",
+                cd_sudo: "admin panel", cd_rm: "don't even try", cd_snake: "play snake 🐍",
+
+                nf_title: "root@lyshkin", nf_os: "OS", nf_host: "Host", nf_shell: "Shell",
+                nf_uptime: "Uptime", nf_vibe: "Vibe", nf_music: "Music", nf_stack: "Stack", nf_res: "Resolution",
+                os_name: "Lyshkin Bio 2.0",
+                uptime_s: "{s}s", uptime_ms: "{m}m {s}s", uptime_hms: "{h}h {m}m",
+                links_title: "Links", l_channel: "Telegram channel", l_stars: "Buy stars",
+                l_tt: "TikTok", l_dm: "Direct message",
+
+                about_out: "Lyshkin Bio — a fast, single-page personal site.",
+                whoami_out: "lyshkin · backend developer · 17 y.o. · Kali Linux",
+                social_out: "Telegram: @lyshk1n · channel: t.me/+EkeKHs3abK8wOWMy · TikTok: @tertonw",
+                vibes_out: "cyber · halloween · ny",
+                music_on: "▶ Music on", music_off: "❚❚ Music off",
+                theme_set: "Vibe: {v}", theme_cycled: "Vibe switched: {v}",
+                theme_unknown: "Unknown vibe: {a}. Available: cyber, halloween, ny",
+                unknown_cmd: "Command not found: {v}. Type help.",
+                cat_usage: "usage: cat <file> — e.g. cat bio.txt",
+                cat_missing: "cat: {n}: no such file. Try: ls",
+                sudo_out: "Starting security protocol...",
+                rm_out: "rm: denied. {a} — this is my site 🙂",
+                file_bio: "Lyshkin, 17. Backend: Python, FastAPI, Docker. Telegram bots, APIs, automation. Kali Linux as a lifestyle.",
+                file_stack: "python fastapi docker git flutter kotlin javascript c++ rust sql html css",
+                file_secret: "if you're reading this, you found the secret. try: sudo",
+
+                snake_title: "🐍 Snake", snake_help: "Arrows / WASD to move · q to quit",
+                snake_score: "Score", snake_best: "Best", snake_start: "Go! Collect ◆ and don't hit the walls.",
+                snake_over: "💀 Game over. Score: {s}. Enter — play again, q — quit.",
+                snake_quit: "Left snake.", snake_new_record: "🏆 New record!"
+            }
+        };
+
+        let currentLang = "ru";
+
+        function t(key, vars) {
+            const dict = I18N[currentLang] || I18N.ru;
+            let s = dict[key];
+            if (s === undefined) s = I18N.ru[key];
+            if (s === undefined) return key;
+            if (vars) {
+                Object.keys(vars).forEach((k) => {
+                    s = s.split("{" + k + "}").join(vars[k]);
+                });
+            }
+            return s;
+        }
+
+        // ===== ДОМ =====
         const linesContainer = document.querySelector(".terminal-lines");
         const typedTextSpan = document.querySelector(".typed-text");
+        const commandInput = document.getElementById("commandInput");
+        const commandHistory = document.getElementById("commandHistory");
+        const dangerScreen = document.getElementById("dangerScreen");
+        const mainContainer = document.getElementById("mainContainer");
+        const secretConsole = document.getElementById("secretConsole");
+        const musicToggle = document.getElementById("musicToggle");
+        const musicText = document.getElementById("musicText");
+        const bgMusic = document.getElementById("bgMusic");
+        const themeToggle = document.getElementById("themeToggle");
+        const themeText = document.getElementById("themeText");
+        const langToggle = document.getElementById("langToggle");
+        const langText = document.getElementById("langText");
 
         const hackerLogs = [
             "[+] Bypassing firewall... [OK]",
@@ -1326,12 +1534,10 @@
             "[+] Decrypting databases..."
         ];
 
-        const textToPrint = `Привет!
-Тут все обо мне.
-Пишу бэкенд, создаю проекты, забираю своё.
-Python, FastAPI & Automations`;
-
+        let textToPrint = t("intro");
         let logIndex = 0;
+        let charIndex = 0;
+        const typingSpeed = 35;
 
         function showLogs() {
             if (logIndex < hackerLogs.length) {
@@ -1346,14 +1552,11 @@ Python, FastAPI & Automations`;
             }
         }
 
-        let charIndex = 0;
-        const typingSpeed = 35;
-
         function typeText() {
             if (charIndex < textToPrint.length) {
                 const char = textToPrint.charAt(charIndex);
-                if (char === '\n') {
-                    typedTextSpan.innerHTML += '<br>';
+                if (char === "\n") {
+                    typedTextSpan.innerHTML += "<br>";
                 } else {
                     typedTextSpan.textContent += char;
                 }
@@ -1362,79 +1565,58 @@ Python, FastAPI & Automations`;
             }
         }
 
-        const commandInput = document.getElementById("commandInput");
-        const commandHistory = document.getElementById("commandHistory");
-        const dangerScreen = document.getElementById("dangerScreen");
-        const mainContainer = document.getElementById("mainContainer");
-        const secretConsole = document.getElementById("secretConsole");
-
-        window.addEventListener("DOMContentLoaded", () => {
-            setTimeout(showLogs, 500);
-            scatterParticles(document.querySelectorAll(".weather-container .particle"));
-            // Не выдёргиваем клавиатуру на телефоне при первом заходе
-            if (window.matchMedia("(pointer: fine)").matches) {
-                commandInput.focus({ preventScroll: true });
-            }
-        });
-
-        document.querySelector(".terminal-card").addEventListener("click", (e) => {
-            if (e.target.closest("button")) return;
-            if (window.matchMedia("(pointer: fine)").matches) {
-                commandInput.focus({ preventScroll: true });
-            }
-        });
-
-        // Плеер музыки
-        const musicToggle = document.getElementById("musicToggle");
-        const musicText = document.getElementById("musicText");
-        const bgMusic = document.getElementById("bgMusic");
+        // ===== МУЗЫКА =====
         let isMusicPlaying = false;
+        const isFine = () => window.matchMedia("(pointer: fine)").matches;
+
+        function refreshMusicLabel() {
+            musicText.textContent = t("music") + ": " + (isMusicPlaying ? t("on") : t("off"));
+            musicToggle.classList.toggle("active", isMusicPlaying);
+        }
 
         musicToggle.addEventListener("click", () => {
             if (isMusicPlaying) {
                 bgMusic.pause();
-                musicText.textContent = "МУЗЫКА: ВЫКЛ";
-                musicToggle.classList.remove("active");
             } else {
                 bgMusic.play().then(() => {
-                    musicText.textContent = "МУЗЫКА: ВКЛ";
                     musicToggle.classList.add("active");
-                }).catch(e => {
+                }).catch((e) => {
                     console.log("Audio play blocked:", e);
                 });
             }
             isMusicPlaying = !isMusicPlaying;
+            refreshMusicLabel();
         });
 
         document.addEventListener("visibilitychange", () => {
             if (document.hidden && isMusicPlaying) {
                 bgMusic.pause();
-                musicText.textContent = "МУЗЫКА: ВЫКЛ";
-                musicToggle.classList.remove("active");
                 isMusicPlaying = false;
+                refreshMusicLabel();
             }
         });
 
-        // Переключатель вайба: кибер → хэллоуин → новый год
-        const themeToggle = document.getElementById("themeToggle");
-        const themeText = document.getElementById("themeText");
-
+        // ===== ВАЙБЫ =====
         const THEMES = [
-            { cls: "", label: "КИБЕР", icon: "🎃" },
-            { cls: "halloween-theme", label: "ХЭЛЛОУИН", icon: "🦇" },
-            { cls: "newyear-theme", label: "НОВЫЙ ГОД", icon: "🎄" }
+            { cls: "", key: "theme_cyber", icon: "🎃" },
+            { cls: "halloween-theme", key: "theme_halloween", icon: "🦇" },
+            { cls: "newyear-theme", key: "theme_ny", icon: "🎄" }
         ];
 
         let themeIndex = 0;
+
+        function refreshThemeLabel() {
+            themeText.textContent = t("vibe") + ": " + t(THEMES[themeIndex].key);
+            themeToggle.querySelector("span").textContent = THEMES[themeIndex].icon;
+            themeToggle.classList.toggle("active", themeIndex !== 0);
+        }
 
         function applyTheme(index) {
             themeIndex = (index + THEMES.length) % THEMES.length;
             const theme = THEMES[themeIndex];
             document.body.classList.toggle("halloween-theme", theme.cls === "halloween-theme");
             document.body.classList.toggle("newyear-theme", theme.cls === "newyear-theme");
-            themeText.textContent = "ВАЙБ: " + theme.label;
-            themeToggle.querySelector("span").textContent = theme.icon;
-            themeToggle.classList.toggle("active", themeIndex !== 0);
+            refreshThemeLabel();
             setSnowDensity(theme.cls === "newyear-theme");
         }
 
@@ -1448,7 +1630,7 @@ Python, FastAPI & Automations`;
 
         themeToggle.addEventListener("click", () => applyTheme(themeIndex + 1));
 
-        // Снег и частицы: раскладываем по экрану и подкидываем плотности в новогоднем вайбе
+        // ===== ЧАСТИЦЫ =====
         const weatherContainer = document.getElementById("weatherContainer");
         let snowClones = [];
 
@@ -1474,83 +1656,102 @@ Python, FastAPI & Automations`;
             }
         }
 
-        // Терминал: команды
+        // ===== ЯЗЫК: ПРИМЕНЕНИЕ =====
+        function applyLang(lang, save) {
+            currentLang = I18N[lang] ? lang : "ru";
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            commandInput.placeholder = t("ph_input");
+            langText.textContent = currentLang === "ru" ? "EN" : "RU";
+            refreshThemeLabel();
+            refreshMusicLabel();
+            if (save) {
+                try { localStorage.setItem("lyshkin-lang", currentLang); } catch (e) {}
+            }
+        }
+
+        langToggle.addEventListener("click", () => {
+            applyLang(currentLang === "ru" ? "en" : "ru", true);
+        });
+
+        // ===== ТЕРМИНАЛ =====
         const TERM_START = Date.now();
         const inputHistory = [];
         let histPos = 0;
-        const themeLabel = () => THEMES[themeIndex].label;
 
         function fmtUptime() {
             const total = Math.floor((Date.now() - TERM_START) / 1000);
             const m = Math.floor(total / 60);
             const h = Math.floor(m / 60);
-            if (h) return `${h} ч ${m % 60} мин`;
-            if (m) return `${m} мин ${total % 60} с`;
-            return `${total} с`;
+            if (h) return t("uptime_hms", { h, m: m % 60 });
+            if (m) return t("uptime_ms", { m, s: total % 60 });
+            return t("uptime_s", { s: total });
         }
 
         const FILES = {
-            "bio.txt": "Lyshkin, 17. Backend: Python, FastAPI, Docker. Telegram-боты, API, автоматизация. Kali Linux как образ жизни.",
-            "stack.txt": "python fastapi docker git flutter kotlin javascript c++ rust sql html css",
-            "secret.txt": "если ты это читаешь — ты нашёл секрет. попробуй: sudo"
+            "bio.txt": "file_bio",
+            "stack.txt": "file_stack",
+            "secret.txt": "file_secret"
         };
 
         const LINKS = [
-            ["Telegram-канал", "https://t.me/+EkeKHs3abK8wOWMy"],
-            ["Покупка звёзд", "https://t.me/lyshkinstars_bot"],
-            ["TikTok", "https://www.tiktok.com/@tertonw"],
-            ["Написать в ЛС", "https://t.me/lyshk1n"]
+            ["l_channel", "https://t.me/+EkeKHs3abK8wOWMy"],
+            ["l_stars", "https://t.me/lyshkinstars_bot"],
+            ["l_tt", "https://www.tiktok.com/@tertonw"],
+            ["l_dm", "https://t.me/lyshk1n"]
         ];
 
         function helpHTML() {
-            const order = ["about", "whoami", "neofetch", "stack", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "clear", "sudo", "rm"];
+            const order = ["about", "whoami", "neofetch", "stack", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "snake", "clear", "sudo", "rm"];
             const rows = order
                 .filter((n) => COMMANDS[n])
-                .map((n) => `<span class="k">${n}</span><span class="v">${COMMANDS[n].d}</span>`)
+                .map((n) => `<span class="k">${n}</span><span class="v">${t(COMMANDS[n].d)}</span>`)
                 .join("");
-            return `<div class="term-title">Доступные команды</div><div class="term-grid">${rows}</div>`;
+            return `<div class="term-title">${t("help_title")}</div><div class="term-grid">${rows}</div>`;
         }
 
         function neofetchHTML() {
             const rows = [
-                ["OS", "Lyshkin Bio 2.0"],
-                ["Host", "steamik4.github.io"],
-                ["Shell", "lyshkin-sh"],
-                ["Uptime", fmtUptime()],
-                ["Vibe", themeLabel()],
-                ["Music", isMusicPlaying ? "on" : "off"],
-                ["Stack", "Python · FastAPI · Docker"],
-                ["Resolution", `${window.innerWidth}x${window.innerHeight}`]
+                [t("nf_os"), t("os_name")],
+                [t("nf_host"), "steamik4.github.io"],
+                [t("nf_shell"), "lyshkin-sh"],
+                [t("nf_uptime"), fmtUptime()],
+                [t("nf_vibe"), t(THEMES[themeIndex].key)],
+                [t("nf_music"), isMusicPlaying ? t("on") : t("off")],
+                [t("nf_stack"), "Python · FastAPI · Docker"],
+                [t("nf_res"), `${window.innerWidth}x${window.innerHeight}`]
             ].map(([k, v]) => `<span class="k">${k}</span><span class="v">${v}</span>`).join("");
-            return `<div class="term-title">root@lyshkin</div><div class="term-grid">${rows}</div>`;
+            return `<div class="term-title">${t("nf_title")}</div><div class="term-grid">${rows}</div>`;
         }
 
         function linksHTML() {
-            const items = LINKS.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a> — ${url.replace("https://", "")}`).join("<br>");
-            return `<div class="term-title">Ссылки</div>${items}`;
+            const items = LINKS.map(([key, url]) => `<a href="${url}" target="_blank" rel="noopener">${t(key)}</a> — ${url.replace("https://", "")}`).join("<br>");
+            return `<div class="term-title">${t("links_title")}</div>${items}`;
         }
 
         function themeCmd(args) {
             const arg = args.join(" ");
             if (!arg) {
                 themeToggle.click();
-                return `Вайб переключен: ${themeLabel()}`;
+                return t("theme_cycled", { v: t(THEMES[themeIndex].key) });
             }
             const idx = themeByName(arg);
-            if (idx === -1) return `Неизвестный вайб: ${arg}. Доступно: cyber, halloween, ny`;
+            if (idx === -1) return t("theme_unknown", { a: arg });
             applyTheme(idx);
-            return `Вайб: ${THEMES[idx].label}`;
+            return t("theme_set", { v: t(THEMES[idx].key) });
         }
 
         function musicCmd() {
             musicToggle.click();
-            return isMusicPlaying ? "▶ Музыка включена" : "❚❚ Музыка выключена";
+            return isMusicPlaying ? t("music_on") : t("music_off");
         }
 
         function catCmd(args) {
-            if (!args.length) return "usage: cat <файл> — например: cat bio.txt";
+            if (!args.length) return t("cat_usage");
             const name = args[0];
-            return FILES[name] ? FILES[name] : `cat: ${name}: такого файла нет. Список: ls`;
+            return FILES[name] ? t(FILES[name]) : t("cat_missing", { n: name });
         }
 
         function sudoCmd() {
@@ -1560,32 +1761,43 @@ Python, FastAPI & Automations`;
                 dangerScreen.classList.remove("active");
                 mainContainer.style.filter = "none";
             }, 3000);
-            return "Запуск протокола безопасности...";
+            return t("sudo_out");
         }
 
         const COMMANDS = {
-            help:     { d: "список команд", run: () => helpHTML() },
-            about:    { d: "инфа о разработчике", run: () => "Lyshkin Bio — высокопроизводительная страница-визитка." },
-            whoami:   { d: "кто ты", run: () => "lyshkin · backend developer · 17 y.o. · Kali Linux" },
-            neofetch: { d: "карточка системы", run: () => neofetchHTML() },
-            stack:    { d: "тех-стек", run: () => "Python · FastAPI · Docker · Git · Flutter · Kotlin · JavaScript · C++ · Rust · SQL · HTML · CSS" },
-            links:    { d: "все ссылки", run: () => linksHTML() },
-            social:   { d: "контакты", run: () => "Telegram: @lyshk1n · канал: t.me/+EkeKHs3abK8wOWMy · TikTok: @tertonw" },
-            theme:    { d: "сменить вайб (theme ny | halloween | cyber)", run: (a) => themeCmd(a) },
-            vibes:    { d: "список вайбов", run: () => "cyber · halloween · ny" },
-            music:    { d: "включить / выключить музыку", run: () => musicCmd() },
-            ls:       { d: "файлы в домашней папке", run: () => Object.keys(FILES).join("   ") },
-            cat:      { d: "прочитать файл (cat bio.txt)", run: (a) => catCmd(a) },
-            echo:     { d: "повторить текст", run: (a) => a.join(" ") },
-            date:     { d: "дата и время", run: () => new Date().toLocaleString("ru-RU") },
-            clear:    { d: "очистить консоль", run: () => { commandHistory.innerHTML = ""; return ""; } },
-            sudo:     { d: "админ-панель", run: () => sudoCmd() },
-            rm:       { d: "а вот это не надо", run: (a) => `rm: отказано. ${a.join(" ") || "-rf /"} — это же мой сайт 🙂` }
+            help:     { d: "cd_help", run: () => helpHTML() },
+            about:    { d: "cd_about", run: () => t("about_out") },
+            whoami:   { d: "cd_whoami", run: () => t("whoami_out") },
+            neofetch: { d: "cd_neofetch", run: () => neofetchHTML() },
+            stack:    { d: "cd_stack", run: () => "Python · FastAPI · Docker · Git · Flutter · Kotlin · JavaScript · C++ · Rust · SQL · HTML · CSS" },
+            links:    { d: "cd_links", run: () => linksHTML() },
+            social:   { d: "cd_social", run: () => t("social_out") },
+            theme:    { d: "cd_theme", run: (a) => themeCmd(a) },
+            vibes:    { d: "cd_vibes", run: () => t("vibes_out") },
+            music:    { d: "cd_music", run: () => musicCmd() },
+            ls:       { d: "cd_ls", run: () => Object.keys(FILES).join("   ") },
+            cat:      { d: "cd_cat", run: (a) => catCmd(a) },
+            echo:     { d: "cd_echo", run: (a) => a.join(" ") },
+            date:     { d: "cd_date", run: () => new Date().toLocaleString(currentLang === "ru" ? "ru-RU" : "en-GB") },
+            snake:    { d: "cd_snake", run: () => startSnake() },
+            clear:    { d: "cd_clear", run: () => { stopSnake(true); commandHistory.innerHTML = ""; return ""; } },
+            sudo:     { d: "cd_sudo", run: () => sudoCmd() },
+            rm:       { d: "cd_rm", run: (a) => t("rm_out", { a: a.join(" ") || "-rf /" }) }
         };
+
+        function appendResponse(markup) {
+            const itemResp = document.createElement("div");
+            itemResp.className = "history-item resp";
+            if (/^\s*</.test(markup)) itemResp.innerHTML = markup;
+            else itemResp.textContent = markup;
+            commandHistory.appendChild(itemResp);
+            secretConsole.scrollTop = secretConsole.scrollHeight;
+            return itemResp;
+        }
 
         function runCommand(raw) {
             const val = (raw || "").trim();
-            if (!val) return;
+            if (!val || SNAKE.active) return false;
 
             const itemReq = document.createElement("div");
             itemReq.className = "history-item";
@@ -1597,7 +1809,7 @@ Python, FastAPI & Automations`;
             let out = "";
 
             if (!entry) {
-                out = `Команда не найдена: ${val}. Введите help.`;
+                out = t("unknown_cmd", { v: val });
             } else {
                 try {
                     out = entry.run(args) || "";
@@ -1606,18 +1818,13 @@ Python, FastAPI & Automations`;
                 }
             }
 
-            if (out) {
-                const itemResp = document.createElement("div");
-                itemResp.className = "history-item resp";
-                if (/^\s*</.test(out)) itemResp.innerHTML = out;
-                else itemResp.textContent = out;
-                commandHistory.appendChild(itemResp);
-            }
+            if (out) appendResponse(out);
 
             commandInput.value = "";
             inputHistory.push(val);
             histPos = inputHistory.length;
             secretConsole.scrollTop = secretConsole.scrollHeight;
+            return true;
         }
 
         function autocomplete() {
@@ -1669,15 +1876,237 @@ Python, FastAPI & Automations`;
             }
         });
 
+        // ===== ЗМЕЙКА =====
+        const SNAKE = {
+            active: false,
+            dead: false,
+            timer: null,
+            cols: 22,
+            rows: 13,
+            body: [],
+            dir: { x: 1, y: 0 },
+            next: { x: 1, y: 0 },
+            food: { x: 10, y: 6 },
+            score: 0,
+            best: 0,
+            nodes: null
+        };
+
+        try { SNAKE.best = parseInt(localStorage.getItem("lyshkin-snake-best") || "0", 10) || 0; } catch (e) { SNAKE.best = 0; }
+
+        function snakeRandomFood() {
+            let spot;
+            let guard = 0;
+            do {
+                spot = {
+                    x: Math.floor(Math.random() * SNAKE.cols),
+                    y: Math.floor(Math.random() * SNAKE.rows)
+                };
+                guard++;
+            } while (guard < 500 && SNAKE.body.some((s) => s.x === spot.x && s.y === spot.y));
+            SNAKE.food = spot;
+        }
+
+        function snakeDraw() {
+            if (!SNAKE.nodes) return;
+            const { cols, rows, body, food } = SNAKE;
+            let out = "┌" + "─".repeat(cols) + "┐\n";
+            for (let y = 0; y < rows; y++) {
+                let line = "│";
+                for (let x = 0; x < cols; x++) {
+                    if (body[0] && body[0].x === x && body[0].y === y) line += "█";
+                    else if (body.some((s) => s.x === x && s.y === y)) line += "▓";
+                    else if (food.x === x && food.y === y) line += "◆";
+                    else line += " ";
+                }
+                out += line + "│\n";
+            }
+            out += "└" + "─".repeat(cols) + "┘";
+            SNAKE.nodes.board.textContent = out;
+            SNAKE.nodes.score.textContent = `${t("snake_score")}: ${SNAKE.score}`;
+            SNAKE.nodes.best.textContent = `${t("snake_best")}: ${SNAKE.best}`;
+        }
+
+        function snakeStep() {
+            SNAKE.dir = { x: SNAKE.next.x, y: SNAKE.next.y };
+            const head = {
+                x: SNAKE.body[0].x + SNAKE.dir.x,
+                y: SNAKE.body[0].y + SNAKE.dir.y
+            };
+
+            const hitWall = head.x < 0 || head.y < 0 || head.x >= SNAKE.cols || head.y >= SNAKE.rows;
+            const hitSelf = SNAKE.body.some((s) => s.x === head.x && s.y === head.y);
+            if (hitWall || hitSelf) {
+                snakeGameOver();
+                return;
+            }
+
+            SNAKE.body.unshift(head);
+            if (head.x === SNAKE.food.x && head.y === SNAKE.food.y) {
+                SNAKE.score++;
+                snakeRandomFood();
+            } else {
+                SNAKE.body.pop();
+            }
+            snakeDraw();
+        }
+
+        function snakeLoop() {
+            if (!SNAKE.active) return;
+            snakeStep();
+            if (!SNAKE.active) return;
+            SNAKE.timer = setTimeout(snakeLoop, Math.max(70, 135 - SNAKE.score * 3));
+        }
+
+        function snakeGameOver() {
+            SNAKE.active = false;
+            SNAKE.dead = true;
+            clearTimeout(SNAKE.timer);
+            const record = SNAKE.score > SNAKE.best;
+            if (record) {
+                SNAKE.best = SNAKE.score;
+                try { localStorage.setItem("lyshkin-snake-best", String(SNAKE.best)); } catch (e) {}
+            }
+            commandInput.readOnly = false;
+            snakeDraw();
+            if (record && SNAKE.score > 0 && SNAKE.nodes) {
+                appendResponse(t("snake_new_record"));
+            }
+            appendResponse(t("snake_over", { s: SNAKE.score }));
+        }
+
+        function stopSnake(silent) {
+            const wasActive = SNAKE.active;
+            SNAKE.active = false;
+            SNAKE.dead = false;
+            clearTimeout(SNAKE.timer);
+            if (SNAKE.nodes && SNAKE.nodes.wrap && SNAKE.nodes.wrap.parentNode) {
+                SNAKE.nodes.wrap.remove();
+            }
+            SNAKE.nodes = null;
+            secretConsole.classList.remove("playing");
+            commandInput.readOnly = false;
+            if (wasActive && !silent) appendResponse(t("snake_quit"));
+        }
+
+        function startSnake() {
+            stopSnake(true);
+
+            const wrap = document.createElement("div");
+            wrap.className = "snake-wrap";
+            wrap.innerHTML =
+                `<div class="term-title">${t("snake_title")}</div>` +
+                `<div class="snake-hud"><span class="snake-score"></span><span class="snake-best"></span></div>` +
+                `<pre class="snake-board" aria-label="snake"></pre>` +
+                `<div class="snake-hint">${t("snake_help")}</div>` +
+                `<div class="snake-pad">` +
+                `<button type="button" data-dir="left" aria-label="left">←</button>` +
+                `<button type="button" data-dir="up" aria-label="up">↑</button>` +
+                `<button type="button" data-dir="down" aria-label="down">↓</button>` +
+                `<button type="button" data-dir="right" aria-label="right">→</button>` +
+                `</div>`;
+            commandHistory.appendChild(wrap);
+
+            const board = wrap.querySelector(".snake-board");
+            const scoreEl = wrap.querySelector(".snake-score");
+            const bestEl = wrap.querySelector(".snake-best");
+            SNAKE.nodes = { wrap, board, score: scoreEl, best: bestEl };
+
+            SNAKE.body = [{ x: 6, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 6 }];
+            SNAKE.dir = { x: 1, y: 0 };
+            SNAKE.next = { x: 1, y: 0 };
+            SNAKE.score = 0;
+            SNAKE.dead = false;
+            snakeRandomFood();
+            SNAKE.active = true;
+
+            secretConsole.classList.add("playing");
+            secretConsole.scrollTop = secretConsole.scrollHeight;
+            commandInput.readOnly = true;
+            commandInput.blur();
+
+            wrap.querySelectorAll(".snake-pad button").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    snakeSetDir(btn.dataset.dir);
+                });
+            });
+
+            snakeDraw();
+            SNAKE.timer = setTimeout(snakeLoop, 400);
+            return "";
+        }
+
+        function snakeSetDir(where) {
+            const map = {
+                up: { x: 0, y: -1 }, down: { x: 0, y: 1 },
+                left: { x: -1, y: 0 }, right: { x: 1, y: 0 }
+            };
+            const d = map[where];
+            if (!d) return;
+            // нельзя развернуться на 180°
+            if (d.x === -SNAKE.dir.x && d.y === -SNAKE.dir.y) return;
+            SNAKE.next = d;
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!SNAKE.active) {
+                if (SNAKE.dead && e.key === "Enter" && !commandInput.value.trim()) {
+                    e.preventDefault();
+                    startSnake();
+                }
+                return;
+            }
+            const k = e.key.toLowerCase();
+            const map = {
+                arrowup: "up", w: "up", ц: "up",
+                arrowdown: "down", s: "down", ы: "down",
+                arrowleft: "left", a: "left", ф: "left",
+                arrowright: "right", d: "right", в: "right"
+            };
+            if (map[k]) {
+                e.preventDefault();
+                snakeSetDir(map[k]);
+            } else if (k === "q" || k === "escape" || k === "й") {
+                e.preventDefault();
+                stopSnake(false);
+            }
+        });
+
+        // ===== СТАРТ =====
+        window.addEventListener("DOMContentLoaded", () => {
+            let savedLang = "ru";
+            try { savedLang = localStorage.getItem("lyshkin-lang") || "ru"; } catch (e) {}
+            applyLang(savedLang, false);
+
+            // интро-текст печатаем на выбранном языке
+            textToPrint = t("intro");
+            charIndex = 0;
+            typedTextSpan.textContent = "";
+
+            setTimeout(showLogs, 500);
+            scatterParticles(document.querySelectorAll(".weather-container .particle"));
+            if (isFine()) {
+                commandInput.focus({ preventScroll: true });
+            }
+        });
+
+        document.querySelector(".terminal-card").addEventListener("click", (e) => {
+            if (e.target.closest("button") || SNAKE.active) return;
+            if (isFine()) {
+                commandInput.focus({ preventScroll: true });
+            }
+        });
+
         // Быстрые команды-чипы
         document.querySelectorAll(".cmd-chip").forEach((chip) => {
             chip.addEventListener("click", () => {
                 runCommand(chip.dataset.cmd);
-                if (window.matchMedia("(pointer: fine)").matches) {
+                if (isFine() && !SNAKE.active) {
                     commandInput.focus({ preventScroll: true });
                 }
             });
         });
+
     </script>
 </body>
 </html>
