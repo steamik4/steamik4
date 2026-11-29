@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON-форматтер — Lyshkin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>{}</text></svg>">
+<style>
+  :root {
+    --bg: #08070b; --card: rgba(19,16,26,.72); --border: rgba(255,255,255,.08);
+    --text: #f3effa; --muted: #a294b6; --accent: #27c93f; --accent-soft: rgba(39,201,63,.14);
+    --danger: #ff6b6b;
+    --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 16px 48px; display: flex; justify-content: center;
+    background: radial-gradient(60% 40% at 50% -10%, rgba(39,201,63,.18), transparent 70%), var(--bg);
+    color: var(--text); font-family: var(--sans); line-height: 1.6;
+  }
+  .wrap { width: 100%; max-width: 860px; }
+  .back { display: inline-block; margin-bottom: 18px; color: var(--muted); text-decoration: none; font-family: var(--mono); font-size: 12px; }
+  .back:hover { color: var(--text); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; backdrop-filter: blur(14px); box-shadow: 0 30px 70px -40px #000; }
+  h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+  .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  button {
+    border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text);
+    border-radius: 9px; padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+  .status { margin-left: auto; align-self: center; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .status.err { color: var(--danger); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  textarea {
+    width: 100%; height: 380px; resize: vertical; padding: 12px 14px;
+    background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 12px;
+    color: var(--text); font-family: var(--mono); font-size: 12.5px; line-height: 1.55; outline: 0;
+    white-space: pre; overflow: auto; tab-size: 2;
+  }
+  textarea:focus { border-color: var(--accent); }
+  #out { color: var(--accent); }
+  @media (max-width: 720px) {
+    .cols { grid-template-columns: 1fr; }
+    textarea { height: 220px; }
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: var(--accent); color: #06110a; font-family: var(--mono); font-size: 12px;
+    padding: 8px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← lyshkin</a>
+  <div class="card">
+    <h1>JSON-форматтер</h1>
+    <p class="sub">Вставь JSON — покажу ошибку с позицией или отформатирую. Всё локально.</p>
+
+    <div class="tools">
+      <button class="primary" id="fmt">Форматировать</button>
+      <button id="min">Минифицировать</button>
+      <button id="sample">Пример</button>
+      <button id="copy">Копировать результат</button>
+      <span class="status" id="status"></span>
+    </div>
+
+    <div class="cols">
+      <textarea id="src" spellcheck="false" placeholder='{"привет": "мир"}'></textarea>
+      <textarea id="out" spellcheck="false" readonly placeholder="здесь будет результат"></textarea>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">скопировано</div>
+
+<script>
+  const src = document.getElementById("src");
+  const out = document.getElementById("out");
+  const status = document.getElementById("status");
+  const toast = document.getElementById("toast");
+
+  function setStatus(text, isError) {
+    status.textContent = text;
+    status.classList.toggle("err", !!isError);
+  }
+
+  function parse() {
+    try {
+      return { value: JSON.parse(src.value), error: null };
+    } catch (e) {
+      const m = /position (\d+)/.exec(e.message);
+      let extra = "";
+      if (m) {
+        const pos = +m[1];
+        const before = src.value.slice(0, pos);
+        const line = before.split("\n").length;
+        const col = pos - before.lastIndexOf("\n");
+        extra = ` (строка ${line}, позиция ${col})`;
+      }
+      return { value: null, error: e.message + extra };
+    }
+  }
+
+  function format() {
+    if (!src.value.trim()) {
+      out.value = "";
+      setStatus("");
+      return;
+    }
+    const { value, error } = parse();
+    if (error) {
+      out.value = "";
+      setStatus(error, true);
+      return;
+    }
+    out.value = JSON.stringify(value, null, 2);
+    const size = new Blob([out.value]).size;
+    setStatus(`ok · ${size} байт`);
+  }
+
+  function minify() {
+    if (!src.value.trim()) return;
+    const { value, error } = parse();
+    if (error) {
+      setStatus(error, true);
+      return;
+    }
+    out.value = JSON.stringify(value);
+    setStatus(`ok · ${new Blob([out.value]).size} байт`);
+  }
+
+  document.getElementById("fmt").addEventListener("click", format);
+  document.getElementById("min").addEventListener("click", minify);
+
+  document.getElementById("sample").addEventListener("click", () => {
+    src.value = '{\n  "user": {"name": "Lyshkin", "age": 17, "stack": ["python", "go"]},\n  "active": true,\n  "projects": 4\n}';
+    format();
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    if (!out.value) return;
+    try {
+      await navigator.clipboard.writeText(out.value);
+    } catch (e) {
+      out.select();
+      document.execCommand("copy");
+    }
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1400);
+  });
+
+  src.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      format();
+    }
+  });
+</script>
+</body>
+</html>

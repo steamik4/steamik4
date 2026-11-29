@@ -1472,13 +1472,7 @@
             </div>
         </div>
 
-        <!-- Проекты -->
-        <section class="projects-card animate-in ls-anim" id="projects">
-            <h3 data-i18n="projects_title">Проекты</h3>
-            <div class="projects-grid" id="projectsGrid"></div>
-        </section>
-
-        <!-- Кнопки -->
+<!-- Кнопки -->
         <main class="main-content">
             <a href="https://t.me/+EkeKHs3abK8wOWMy" target="_blank" rel="noopener" class="big-button animate-in btn-anim-1">
                 <div class="button-text">
@@ -1524,7 +1518,13 @@
             <span class="kali-caption">Kali Linux</span>
         </div>
 
-        <div class="footer-wrap animate-in footer-anim">
+        <!-- Проекты -->
+        <section class="projects-card animate-in ls-anim" id="projects">
+            <h3 data-i18n="projects_title">Проекты</h3>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+                <div class="footer-wrap animate-in footer-anim">
             <img src="footer.png" alt="Footer" class="footer-img" id="footerImg">
         </div>
 
@@ -1554,9 +1554,9 @@
                 projects_title: "Проекты", badge_live: "live", badge_public: "public",
                 open_site: "открыть сайт", open_repo: "код на GitHub",
                 p_site: "Этот сайт: терминал с командами, три вайба, змейка, RU/EN.",
-                p_mess: "Мессенджер с веб-интерфейсом: бэкенд на Go, история в SQLite.",
-                p_messenger: "Мессенджер на Python: сообщения и история в базе SQLite.",
-                p_proxy: "Прокси-сервер на Python.",
+                p_passgen: "Генератор паролей: криптослучайный, длина до 64, оценка надёжности.",
+                p_hash: "Хешер: SHA-1/256/384/512 в браузере через WebCrypto.",
+                p_json: "JSON-форматтер: красивый вывод, минификация и понятная ошибка.",
                 cd_projects: "проекты (со скроллом к блоку) — см. ниже",
                 help_title: "Доступные команды",
                 cd_help: "список команд", cd_about: "инфа о разработчике", cd_whoami: "кто ты",
@@ -1614,9 +1614,9 @@
                 projects_title: "Projects", badge_live: "live", badge_public: "public",
                 open_site: "open site", open_repo: "code on GitHub",
                 p_site: "This site: command terminal, three vibes, snake game, RU/EN.",
-                p_mess: "Messenger with a web UI: Go backend, SQLite history.",
-                p_messenger: "Python messenger with message history in SQLite.",
-                p_proxy: "Python proxy server.",
+                p_passgen: "Password generator: crypto-random, up to 64 chars, strength meter.",
+                p_hash: "Hasher: SHA-1/256/384/512 in the browser via WebCrypto.",
+                p_json: "JSON formatter: pretty print, minify, clear error message.",
                 cd_projects: "projects (scrolls to the block)",
                 help_title: "Available commands",
                 cd_help: "list commands", cd_about: "about the developer", cd_whoami: "who are you",
@@ -1867,29 +1867,28 @@
 
         const PROJECTS = [
             {
+                name: "passgen",
+                key: "p_passgen",
+                href: "./projects/passgen/",
+                stack: ["JS", "WebCrypto"]
+            },
+            {
+                name: "hash",
+                key: "p_hash",
+                href: "./projects/hash/",
+                stack: ["JS", "SHA-256"]
+            },
+            {
+                name: "json",
+                key: "p_json",
+                href: "./projects/json/",
+                stack: ["JS", "JSON"]
+            },
+            {
                 name: "steamik4",
                 key: "p_site",
-                repo: "https://github.com/steamik4/steamik4",
-                demo: "https://steamik4.github.io/steamik4/",
+                href: "./",
                 stack: ["HTML", "CSS", "JS"]
-            },
-            {
-                name: "mess",
-                key: "p_mess",
-                repo: "https://github.com/steamik4/mess",
-                stack: ["Go", "SQLite", "HTML"]
-            },
-            {
-                name: "messenger",
-                key: "p_messenger",
-                repo: "https://github.com/steamik4/messenger",
-                stack: ["Python", "SQLite"]
-            },
-            {
-                name: "proxy",
-                key: "p_proxy",
-                repo: "https://github.com/steamik4/proxy",
-                stack: ["Python"]
             }
         ];
 
@@ -1897,19 +1896,19 @@
             const grid = document.getElementById("projectsGrid");
             if (!grid) return;
             grid.innerHTML = PROJECTS.map((p) => `
-                <a class="project" href="${p.demo || p.repo}" target="_blank" rel="noopener">
+                <a class="project" href="${p.href}" target="_blank" rel="noopener">
                     <div class="project-top">
                         <span class="project-name">${p.name}</span>
-                        <span class="project-badge ${p.demo ? "live" : ""}">${t(p.demo ? "badge_live" : "badge_public")}</span>
+                        <span class="project-badge live">${t("badge_live")}</span>
                     </div>
                     <p class="project-desc">${t(p.key)}</p>
                     <div class="project-tags">${p.stack.map((s) => `<span>${s}</span>`).join("")}</div>
-                    <span class="project-link">${t(p.demo ? "open_site" : "open_repo")} →</span>
+                    <span class="project-link">${t("open_site")} →</span>
                 </a>`).join("");
         }
 
         function projectsHTML() {
-            const items = PROJECTS.map((p) => `<a href="${p.repo}" target="_blank" rel="noopener">${p.name}</a> — ${t(p.key)}`).join("<br>");
+            const items = PROJECTS.map((p) => `<a href="${p.href}" target="_blank" rel="noopener">${p.name}</a> — ${t(p.key)}`).join("<br>");
             return `<div class="term-title">${t("projects_title")}</div>${items}`;
         }
 

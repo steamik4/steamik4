@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хешер — Lyshkin</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>#️⃣</text></svg>">
+<style>
+  :root {
+    --bg: #08070b; --card: rgba(19,16,26,.72); --border: rgba(255,255,255,.08);
+    --text: #f3effa; --muted: #a294b6; --accent: #27c93f; --accent-soft: rgba(39,201,63,.14);
+    --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 16px 48px; display: flex; justify-content: center;
+    background: radial-gradient(60% 40% at 50% -10%, rgba(39,201,63,.18), transparent 70%), var(--bg);
+    color: var(--text); font-family: var(--sans); line-height: 1.6;
+  }
+  .wrap { width: 100%; max-width: 580px; }
+  .back { display: inline-block; margin-bottom: 18px; color: var(--muted); text-decoration: none; font-family: var(--mono); font-size: 12px; }
+  .back:hover { color: var(--text); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px; backdrop-filter: blur(14px); box-shadow: 0 30px 70px -40px #000; }
+  h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+  .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  textarea {
+    width: 100%; min-height: 96px; resize: vertical; padding: 12px 14px;
+    background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 12px;
+    color: var(--text); font-family: var(--mono); font-size: 13px; outline: 0;
+  }
+  textarea:focus { border-color: var(--accent); }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  select, button {
+    border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text);
+    border-radius: 9px; padding: 7px 11px; font-family: var(--mono); font-size: 11.5px; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  .count { color: var(--muted); font-family: var(--mono); font-size: 11px; margin-left: auto; align-self: center; }
+  .hash {
+    background: rgba(0,0,0,.35); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--accent); word-break: break-all; min-height: 46px;
+  }
+  .label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: var(--accent); color: #06110a; font-family: var(--mono); font-size: 12px;
+    padding: 8px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../">← lyshkin</a>
+  <div class="card">
+    <h1>Хешер</h1>
+    <p class="sub">SHA-1 / SHA-256 / SHA-384 / SHA-512 через WebCrypto. Текст не покидает браузер.</p>
+
+    <textarea id="src" placeholder="Введи текст — хеш посчитается сам..."></textarea>
+
+    <div class="tools">
+      <select id="algo">
+        <option value="SHA-256" selected>SHA-256</option>
+        <option value="SHA-1">SHA-1</option>
+        <option value="SHA-384">SHA-384</option>
+        <option value="SHA-512">SHA-512</option>
+      </select>
+      <button id="copy">копировать</button>
+      <button id="clear">очистить</button>
+      <span class="count" id="count">0 симв.</span>
+    </div>
+
+    <div class="label">hex</div>
+    <div class="hash" id="hex">—</div>
+  </div>
+</div>
+<div class="toast" id="toast">скопировано</div>
+
+<script>
+  const src = document.getElementById("src");
+  const algoSel = document.getElementById("algo");
+  const hexEl = document.getElementById("hex");
+  const countEl = document.getElementById("count");
+  const toast = document.getElementById("toast");
+  let timer = null;
+
+  function toHex(buffer) {
+    return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function compute() {
+    countEl.textContent = src.value.length + " симв.";
+    if (!src.value) {
+      hexEl.textContent = "—";
+      return;
+    }
+    if (!(window.crypto && crypto.subtle)) {
+      hexEl.textContent = "WebCrypto недоступен (нужен https или localhost)";
+      return;
+    }
+    try {
+      const data = new TextEncoder().encode(src.value);
+      const digest = await crypto.subtle.digest(algoSel.value, data);
+      hexEl.textContent = toHex(digest);
+    } catch (e) {
+      hexEl.textContent = "ошибка: " + e.message;
+    }
+  }
+
+  src.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(compute, 180);
+  });
+
+  algoSel.addEventListener("change", compute);
+
+  document.getElementById("clear").addEventListener("click", () => {
+    src.value = "";
+    compute();
+    src.focus();
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(hexEl.textContent);
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(hexEl);
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      document.execCommand("copy");
+    }
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 1400);
+  });
+
+  compute();
+</script>
+</body>
+</html>
