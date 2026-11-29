@@ -275,6 +275,33 @@
             50%, 100% { opacity: 0; }
         }
 
+        /* раскладка и скорости частиц (страховка, если JS не сработал) */
+        .weather-container .particle:nth-child(odd)  { animation-duration: 11s; }
+        .weather-container .particle:nth-child(even) { animation-duration: 14.5s; animation-delay: -6s; }
+        .weather-container .particle:nth-child(3n)   { animation-delay: -3s; }
+        .weather-container .particle:nth-child(5n)   { animation-delay: -9s; }
+        .weather-container .particle:nth-child(1) { left: 4%; }
+        .weather-container .particle:nth-child(2) { left: 13%; }
+        .weather-container .particle:nth-child(3) { left: 22%; }
+        .weather-container .particle:nth-child(4) { left: 31%; }
+        .weather-container .particle:nth-child(5) { left: 40%; }
+        .weather-container .particle:nth-child(6) { left: 49%; }
+        .weather-container .particle:nth-child(7) { left: 58%; }
+        .weather-container .particle:nth-child(8) { left: 67%; }
+        .weather-container .particle:nth-child(9) { left: 76%; }
+        .weather-container .particle:nth-child(10) { left: 85%; }
+        .weather-container .particle:nth-child(11) { left: 92%; }
+        .weather-container .particle:nth-child(12) { left: 8%; }
+        .weather-container .particle:nth-child(13) { left: 27%; }
+        .weather-container .particle:nth-child(14) { left: 45%; }
+        .weather-container .particle:nth-child(15) { left: 63%; }
+        .weather-container .particle:nth-child(16) { left: 88%; }
+
+        /* в новогоднем вайбе снег идёт поверх сайта */
+        body.newyear-theme .weather-container {
+            z-index: 6;
+        }
+
         /* ============ ФОНОВЫЕ СКЕЛЕТЫ ============ */
         .skeletons-bg {
             position: fixed;
@@ -1308,6 +1335,7 @@ Python, FastAPI & Automations`;
 
         window.addEventListener("DOMContentLoaded", () => {
             setTimeout(showLogs, 500);
+            scatterParticles(document.querySelectorAll(".weather-container .particle"));
             // Не выдёргиваем клавиатуру на телефоне при первом заходе
             if (window.matchMedia("(pointer: fine)").matches) {
                 commandInput.focus({ preventScroll: true });
@@ -1372,6 +1400,7 @@ Python, FastAPI & Automations`;
             themeText.textContent = "ВАЙБ: " + theme.label;
             themeToggle.querySelector("span").textContent = theme.icon;
             themeToggle.classList.toggle("active", themeIndex !== 0);
+            setSnowDensity(theme.cls === "newyear-theme");
         }
 
         function themeByName(name) {
@@ -1383,6 +1412,32 @@ Python, FastAPI & Automations`;
         }
 
         themeToggle.addEventListener("click", () => applyTheme(themeIndex + 1));
+
+        // Снег и частицы: раскладываем по экрану и подкидываем плотности в новогоднем вайбе
+        const weatherContainer = document.getElementById("weatherContainer");
+        let snowClones = [];
+
+        function scatterParticles(nodes) {
+            nodes.forEach((p) => {
+                p.style.left = (Math.random() * 97 + 1.5).toFixed(2) + "%";
+                p.style.animationDuration = (9 + Math.random() * 6).toFixed(2) + "s";
+                p.style.animationDelay = "-" + (Math.random() * 14).toFixed(2) + "s";
+            });
+        }
+
+        function setSnowDensity(on) {
+            if (on && snowClones.length === 0) {
+                Array.from(weatherContainer.querySelectorAll(".particle")).forEach((p) => {
+                    const clone = p.cloneNode();
+                    weatherContainer.appendChild(clone);
+                    snowClones.push(clone);
+                });
+                scatterParticles(snowClones);
+            } else if (!on && snowClones.length) {
+                snowClones.forEach((c) => c.remove());
+                snowClones = [];
+            }
+        }
 
         // Терминал: выполнение команд
         let lastCommand = null;
