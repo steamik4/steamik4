@@ -332,30 +332,20 @@
         .skel-4 { top: 76%; right: 13%; animation-delay: -9s; font-size: 60px; }
         .skel-5 { top: 44%; left: 46%; animation-delay: -12s; font-size: 46px; opacity: .03; }
 
-        /* ============ БОКОВЫЕ ВИДЕО ============ */
-        .side-video {
+        /* ============ ЖИВОЙ ФОН ============ */
+        #bgCanvas {
             position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 268px;
-            height: 452px;
-            object-fit: cover;
-            border-radius: 26px;
-            border: 1px solid var(--border);
-            z-index: 2;
-            opacity: .9;
-            box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
-            transition: border-color .4s ease, opacity .3s ease;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .55;
+            transition: opacity .4s ease;
         }
 
-        .side-video:hover { opacity: 1; border-color: var(--border-strong); }
-
-        .left-video  { left: calc(50% - 340px - 268px - 28px); }
-        .right-video { right: calc(50% - 340px - 268px - 28px); }
-
-        @media (max-width: 1290px) {
-            .side-video { display: none; }
-        }
+        body.halloween-theme #bgCanvas { opacity: .5; }
+        body.newyear-theme #bgCanvas { opacity: .45; }
 
         /* ============ НОВОГОДНЯЯ ЁЛОЧКА (фон, по центру) ============ */
         .ny-tree {
@@ -1369,9 +1359,8 @@
         <span class="ny-caption">С Новым годом!</span>
     </div>
 
-    <!-- Боковые видео -->
-    <video src="left.mp4" autoplay muted loop playsinline class="side-video left-video" aria-hidden="true"></video>
-    <video src="right.mp4" autoplay muted loop playsinline class="side-video right-video" aria-hidden="true"></video>
+    <!-- Живой фон -->
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
     <div class="container" id="mainContainer">
 
@@ -1750,6 +1739,11 @@
         });
 
         document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                if (bgRaf) { cancelAnimationFrame(bgRaf); bgRaf = null; }
+            } else if (!reduceMotion && !bgRaf) {
+                loopBg();
+            }
             if (document.hidden && isMusicPlaying) {
                 bgMusic.pause();
                 isMusicPlaying = false;
@@ -1779,6 +1773,7 @@
             document.body.classList.toggle("newyear-theme", theme.cls === "newyear-theme");
             refreshThemeLabel();
             setSnowDensity(theme.cls === "newyear-theme");
+            refreshBgColor();
         }
 
         function themeByName(name) {
@@ -1836,6 +1831,112 @@
 
         langToggle.addEventListener("click", () => {
             applyLang(currentLang === "ru" ? "en" : "ru", true);
+        });
+
+
+        // ===== ЖИВОЙ ФОН (созвездие, реагирует на курсор) =====
+        const bgCanvas = document.getElementById("bgCanvas");
+        const bgCtx = bgCanvas.getContext("2d");
+        const bgPointer = { x: -9999, y: -9999 };
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let bgW = 0, bgH = 0, bgDpr = 1, bgNodes = [], bgColor = "39, 201, 63", bgRaf = null;
+
+        function hexToRgb(hex) {
+            const m = /^#?([a-f0-9]{6})$/i.exec((hex || "").trim());
+            if (!m) return "39, 201, 63";
+            const n = parseInt(m[1], 16);
+            return ((n >> 16) & 255) + ", " + ((n >> 8) & 255) + ", " + (n & 255);
+        }
+
+        function refreshBgColor() {
+            bgColor = hexToRgb(getComputedStyle(document.body).getPropertyValue("--accent"));
+        }
+
+        function seedBg() {
+            const target = Math.max(26, Math.min(88, Math.round((bgW * bgH) / 24000)));
+            bgNodes = Array.from({ length: target }, () => ({
+                x: Math.random() * bgW,
+                y: Math.random() * bgH,
+                vx: (Math.random() - .5) * .26,
+                vy: (Math.random() - .5) * .26,
+                r: .8 + Math.random() * 1.5
+            }));
+        }
+
+        function sizeBg() {
+            bgDpr = Math.min(window.devicePixelRatio || 1, 2);
+            bgW = window.innerWidth;
+            bgH = window.innerHeight;
+            bgCanvas.width = Math.floor(bgW * bgDpr);
+            bgCanvas.height = Math.floor(bgH * bgDpr);
+            bgCtx.setTransform(bgDpr, 0, 0, bgDpr, 0, 0);
+            seedBg();
+            if (reduceMotion) stepBg();
+        }
+
+        function stepBg() {
+            bgCtx.clearRect(0, 0, bgW, bgH);
+            const linkDist = 130;
+            const nodes = bgNodes;
+
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < -24) n.x = bgW + 24;
+                if (n.x > bgW + 24) n.x = -24;
+                if (n.y < -24) n.y = bgH + 24;
+                if (n.y > bgH + 24) n.y = -24;
+
+                const dx = n.x - bgPointer.x;
+                const dy = n.y - bgPointer.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < 16900 && d2 > .01) {
+                    const d = Math.sqrt(d2);
+                    const force = (1 - d / 130) * .85;
+                    n.x += (dx / d) * force;
+                    n.y += (dy / d) * force;
+                }
+            }
+
+            bgCtx.lineWidth = 1;
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const a = nodes[i], b = nodes[j];
+                    const dx = a.x - b.x, dy = a.y - b.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < linkDist) {
+                        bgCtx.strokeStyle = "rgba(" + bgColor + ", " + ((1 - dist / linkDist) * .22).toFixed(3) + ")";
+                        bgCtx.beginPath();
+                        bgCtx.moveTo(a.x, a.y);
+                        bgCtx.lineTo(b.x, b.y);
+                        bgCtx.stroke();
+                    }
+                }
+            }
+
+            bgCtx.fillStyle = "rgba(" + bgColor + ", .55)";
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                bgCtx.beginPath();
+                bgCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+        }
+
+        function loopBg() {
+            stepBg();
+            bgRaf = requestAnimationFrame(loopBg);
+        }
+
+        window.addEventListener("resize", sizeBg);
+        window.addEventListener("mousemove", (e) => {
+            bgPointer.x = e.clientX;
+            bgPointer.y = e.clientY;
+        });
+        document.addEventListener("mouseleave", () => {
+            bgPointer.x = -9999;
+            bgPointer.y = -9999;
         });
 
         // ===== ТЕРМИНАЛ =====
@@ -2302,6 +2403,10 @@
             textToPrint = t("intro");
             charIndex = 0;
             typedTextSpan.textContent = "";
+
+            refreshBgColor();
+            sizeBg();
+            if (!reduceMotion) loopBg();
 
             setTimeout(showLogs, 500);
             scatterParticles(document.querySelectorAll(".weather-container .particle"));
