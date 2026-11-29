@@ -56,6 +56,27 @@
             --particle-color: rgba(255, 115, 0, 0.9);
         }
 
+        /* Новогодний вайб */
+        body.newyear-theme {
+            --bg: #040a14;
+            --bg-2: #081426;
+            --card: rgba(14, 27, 46, 0.74);
+            --card-solid: #0e1b2e;
+            --border: rgba(150, 200, 255, 0.12);
+            --border-strong: rgba(170, 215, 255, 0.28);
+            --text: #eaf4ff;
+            --muted: #93abc7;
+            --accent: #7fd1ff;
+            --accent-soft: rgba(127, 209, 255, 0.14);
+            --accent-2: #ffd166;
+            --glow-a: rgba(60, 130, 255, 0.26);
+            --glow-b: rgba(255, 215, 120, 0.14);
+            --button-hover-bg: rgba(127, 209, 255, 0.08);
+            --tag-bg: rgba(127, 209, 255, 0.09);
+            --tag-border: rgba(127, 209, 255, 0.18);
+            --particle-color: #eaf6ff;
+        }
+
         * { box-sizing: border-box; }
 
         html { scroll-behavior: smooth; }
@@ -224,6 +245,31 @@
             100% { transform: translateY(105vh) translateX(40px) rotate(420deg); opacity: 0; }
         }
 
+        /* Снег */
+        body.newyear-theme .particle {
+            width: 5px !important;
+            height: 5px !important;
+            border-radius: 50% !important;
+            background: var(--particle-color) !important;
+            box-shadow: 0 0 8px rgba(210, 235, 255, .85);
+            opacity: .85;
+            animation-name: snowFall;
+        }
+
+        body.newyear-theme .particle.pumpkin:nth-child(4n),
+        body.newyear-theme .particle.leaf:nth-child(4n+2) {
+            width: 3px !important;
+            height: 3px !important;
+            opacity: .6;
+        }
+
+        @keyframes snowFall {
+            0%   { transform: translateY(-30px) translateX(0) rotate(0deg); opacity: 0; }
+            12%  { opacity: .9; }
+            50%  { transform: translateY(52vh) translateX(-26px) rotate(160deg); }
+            100% { transform: translateY(106vh) translateX(26px) rotate(320deg); opacity: 0; }
+        }
+
         @keyframes blink {
             0%, 49%  { opacity: 1; }
             50%, 100% { opacity: 0; }
@@ -282,6 +328,86 @@
 
         @media (max-width: 1290px) {
             .side-video { display: none; }
+        }
+
+        /* ============ НОВОГОДНЯЯ ЁЛОЧКА ============ */
+        .ny-tree {
+            position: fixed;
+            left: 22px;
+            bottom: 14px;
+            width: 190px;
+            z-index: 2;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .55s ease, transform .55s ease;
+        }
+
+        body.newyear-theme .ny-tree {
+            display: flex;
+            opacity: 1;
+            transform: none;
+        }
+
+        .ny-tree-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 14px 34px rgba(0, 0, 0, .6));
+        }
+
+        .ny-caption {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: #cfe6ff;
+            opacity: .72;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .ny-star {
+            transform-origin: 110px 26px;
+            animation: starPulse 2.6s ease-in-out infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { opacity: .7; transform: scale(.92) rotate(-4deg); }
+            50%      { opacity: 1;  transform: scale(1.08) rotate(4deg); }
+        }
+
+        .ny-lights circle {
+            animation: lightBlink 2.1s ease-in-out infinite;
+        }
+
+        .ny-lights circle:nth-child(3n)   { animation-delay: .35s; animation-duration: 1.7s; }
+        .ny-lights circle:nth-child(3n+1) { animation-delay: .8s;  animation-duration: 2.4s; }
+        .ny-lights circle:nth-child(4n)   { animation-delay: 1.2s; animation-duration: 1.4s; }
+
+        @keyframes lightBlink {
+            0%, 100% { opacity: .3; }
+            50%      { opacity: 1; }
+        }
+
+        body.newyear-theme .header-img {
+            filter: saturate(.88) brightness(1.04) hue-rotate(-10deg);
+        }
+
+        @media (max-width: 760px) {
+            .ny-tree,
+            body.newyear-theme .ny-tree {
+                position: static;
+                width: 152px;
+                margin: 6px auto 0;
+                opacity: 1;
+                transform: none;
+            }
+            .ny-caption { display: block; }
         }
 
         /* ============ КОНТЕЙНЕР ============ */
@@ -1077,6 +1203,64 @@
             <img src="footer.png" alt="Footer" class="footer-img" id="footerImg">
         </div>
 
+    <!-- Новогодняя ёлочка -->
+    <div class="ny-tree" aria-hidden="true">
+        <svg class="ny-tree-svg" viewBox="0 0 220 290" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="nyTierA" x1="0" y1="0" x2="0.6" y2="1">
+                    <stop offset="0" stop-color="#33a874"/>
+                    <stop offset="1" stop-color="#0f5a3b"/>
+                </linearGradient>
+                <linearGradient id="nyTierB" x1="0" y1="0" x2="0.6" y2="1">
+                    <stop offset="0" stop-color="#3fc48a"/>
+                    <stop offset="1" stop-color="#0c4e34"/>
+                </linearGradient>
+                <radialGradient id="nyStarGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#fffbe8"/>
+                    <stop offset="1" stop-color="#ffc93c"/>
+                </radialGradient>
+            </defs>
+
+            <ellipse cx="110" cy="268" rx="88" ry="18" fill="rgba(205,233,255,.12)"/>
+
+            <rect x="98" y="222" width="24" height="36" rx="5" fill="#4d3220"/>
+
+            <polygon points="110,140 34,226 186,226" fill="url(#nyTierA)"/>
+            <polygon points="110,96 46,178 174,178" fill="url(#nyTierB)"/>
+            <polygon points="110,52 58,132 162,132" fill="url(#nyTierA)"/>
+
+            <path d="M34,226 L186,226" stroke="#e2f3ff" stroke-opacity=".3" stroke-width="2"/>
+            <path d="M46,178 L174,178" stroke="#e2f3ff" stroke-opacity=".28" stroke-width="2"/>
+            <path d="M58,132 L162,132" stroke="#e2f3ff" stroke-opacity=".26" stroke-width="2"/>
+
+            <g class="ny-lights">
+                <circle cx="72" cy="112" r="3.2" fill="#ffd166"/>
+                <circle cx="86" cy="90"  r="3.2" fill="#ff6b6b"/>
+                <circle cx="100" cy="68" r="3.2" fill="#7fd1ff"/>
+                <circle cx="148" cy="112" r="3.2" fill="#a5f3a0"/>
+                <circle cx="134" cy="90"  r="3.2" fill="#ffd166"/>
+                <circle cx="120" cy="68"  r="3.2" fill="#ff6b6b"/>
+                <circle cx="64" cy="158"  r="3.2" fill="#7fd1ff"/>
+                <circle cx="82" cy="134"  r="3.2" fill="#ffd166"/>
+                <circle cx="100" cy="110" r="3.2" fill="#a5f3a0"/>
+                <circle cx="156" cy="158" r="3.2" fill="#ff6b6b"/>
+                <circle cx="138" cy="134" r="3.2" fill="#7fd1ff"/>
+                <circle cx="120" cy="110" r="3.2" fill="#ffd166"/>
+                <circle cx="52" cy="206"  r="3.2" fill="#a5f3a0"/>
+                <circle cx="70" cy="182"  r="3.2" fill="#ffd166"/>
+                <circle cx="88" cy="158"  r="3.2" fill="#ff6b6b"/>
+                <circle cx="168" cy="206" r="3.2" fill="#7fd1ff"/>
+                <circle cx="150" cy="182" r="3.2" fill="#a5f3a0"/>
+                <circle cx="132" cy="158" r="3.2" fill="#ffd166"/>
+                <circle cx="110" cy="150" r="4"   fill="#fff1a8"/>
+                <circle cx="110" cy="196" r="4"   fill="#ff9f68"/>
+            </g>
+
+            <path class="ny-star" d="M110,6 L114.5,21.5 L130,26 L114.5,30.5 L110,46 L105.5,30.5 L90,26 L105.5,21.5 Z" fill="url(#nyStarGrad)"/>
+        </svg>
+        <span class="ny-caption">С Новым годом!</span>
+    </div>
+
         <div class="page-note">root@lyshkin — build 2.0</div>
     </div>
 
@@ -1180,26 +1364,37 @@ Python, FastAPI & Automations`;
             }
         });
 
-        // Переключатель тем (Кибер / Хэллоуин)
+        // Переключатель вайба: кибер → хэллоуин → новый год
         const themeToggle = document.getElementById("themeToggle");
         const themeText = document.getElementById("themeText");
-        let currentTheme = "cyber";
 
-        themeToggle.addEventListener("click", () => {
-            if (currentTheme === "cyber") {
-                document.body.classList.add("halloween-theme");
-                themeText.textContent = "ВАЙБ: ХЭЛЛОУИН";
-                themeToggle.querySelector("span").textContent = "🦇";
-                themeToggle.classList.add("active");
-                currentTheme = "halloween";
-            } else {
-                document.body.classList.remove("halloween-theme");
-                themeText.textContent = "ВАЙБ: КИБЕР";
-                themeToggle.querySelector("span").textContent = "🎃";
-                themeToggle.classList.remove("active");
-                currentTheme = "cyber";
-            }
-        });
+        const THEMES = [
+            { cls: "", label: "КИБЕР", icon: "🎃" },
+            { cls: "halloween-theme", label: "ХЭЛЛОУИН", icon: "🦇" },
+            { cls: "newyear-theme", label: "НОВЫЙ ГОД", icon: "🎄" }
+        ];
+
+        let themeIndex = 0;
+
+        function applyTheme(index) {
+            themeIndex = (index + THEMES.length) % THEMES.length;
+            const theme = THEMES[themeIndex];
+            document.body.classList.toggle("halloween-theme", theme.cls === "halloween-theme");
+            document.body.classList.toggle("newyear-theme", theme.cls === "newyear-theme");
+            themeText.textContent = "ВАЙБ: " + theme.label;
+            themeToggle.querySelector("span").textContent = theme.icon;
+            themeToggle.classList.toggle("active", themeIndex !== 0);
+        }
+
+        function themeByName(name) {
+            const key = (name || "").toLowerCase();
+            if (["cyber", "кибер", "0"].includes(key)) return 0;
+            if (["halloween", "хэллоуин", "1"].includes(key)) return 1;
+            if (["ny", "newyear", "new-year", "new year", "новый год", "новогодний", "ёлка", "елка", "2"].includes(key)) return 2;
+            return -1;
+        }
+
+        themeToggle.addEventListener("click", () => applyTheme(themeIndex + 1));
 
         // Терминал: выполнение команд
         let lastCommand = null;
@@ -1217,21 +1412,33 @@ Python, FastAPI & Automations`;
             itemResp.className = "history-item resp";
 
             const lowerVal = val.toLowerCase();
+            const [cmd, ...args] = lowerVal.split(/\s+/);
 
-            if (lowerVal === "help") {
-                itemResp.innerHTML = "Доступные команды:<br>- about: инфа о разработчике<br>- theme: переключить вайб<br>- clear: очистить консоль<br>- sudo: админ панель";
-            } else if (lowerVal === "about") {
+            if (cmd === "help") {
+                itemResp.innerHTML = "Доступные команды:<br>- about: инфа о разработчике<br>- theme: переключить вайб<br>&nbsp;&nbsp;theme cyber / theme halloween / theme ny<br>- clear: очистить консоль<br>- sudo: админ панель";
+            } else if (cmd === "about") {
                 itemResp.textContent = "Lyshkin Bio — высокопроизводительная страница-визитка.";
-            } else if (lowerVal === "theme") {
-                themeToggle.click();
-                itemResp.textContent = "Вайб успешно переключен!";
-            } else if (lowerVal === "clear") {
+            } else if (cmd === "theme") {
+                const arg = args.join(" ");
+                if (arg) {
+                    const idx = themeByName(arg);
+                    if (idx === -1) {
+                        itemResp.textContent = `Неизвестный вайб: ${arg}. Доступно: cyber, halloween, ny`;
+                    } else {
+                        applyTheme(idx);
+                        itemResp.textContent = `Вайб: ${THEMES[idx].label}`;
+                    }
+                } else {
+                    themeToggle.click();
+                    itemResp.textContent = `Вайб переключен: ${THEMES[themeIndex].label}`;
+                }
+            } else if (cmd === "clear") {
                 commandHistory.innerHTML = "";
                 itemResp.textContent = "";
                 commandInput.value = "";
                 lastCommand = null;
                 return;
-            } else if (lowerVal.startsWith("sudo")) {
+            } else if (cmd === "sudo") {
                 itemResp.textContent = "Запуск протокола безопасности...";
                 dangerScreen.classList.add("active");
                 mainContainer.style.filter = "blur(10px)";
