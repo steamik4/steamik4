@@ -1209,6 +1209,218 @@
             padding-top: 2px;
         }
 
+        /* ============ ОТСЧЁТ: НОВЫЙ ГОД + ДЕНЬ РОЖДЕНИЯ ============ */
+        .countdown-card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 15px 18px 17px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 24px 60px -40px rgba(0, 0, 0, .95);
+            overflow: hidden;
+            transition: background .4s ease, border-color .4s ease;
+        }
+
+        .countdown-card::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            left: 0;
+            width: 100%;
+            height: 170px;
+            background: radial-gradient(55% 100% at 50% 0%, var(--glow-a), transparent 72%);
+            opacity: .8;
+            pointer-events: none;
+        }
+
+        .countdown-head {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 11px;
+        }
+
+        .countdown-head h3 {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .countdown-clock {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            letter-spacing: .12em;
+            color: var(--muted);
+            opacity: .7;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .cd-item {
+            --cd: var(--accent);
+            position: relative;
+            padding: 11px 13px 12px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .02);
+            overflow: hidden;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .cd-item.bd { --cd: var(--accent-2); }
+
+        .cd-item::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12px;
+            right: 12px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--cd), transparent);
+            opacity: .75;
+        }
+
+        .cd-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+            box-shadow: 0 20px 40px -30px var(--glow-a);
+        }
+
+        .cd-item.is-today {
+            border-color: var(--cd);
+            animation: cd-glow 2.6s ease-in-out infinite;
+        }
+
+        @keyframes cd-glow {
+            0%, 100% { box-shadow: 0 0 0 1px var(--cd), 0 16px 40px -30px var(--cd); }
+            50%      { box-shadow: 0 0 0 1px var(--cd), 0 22px 50px -22px var(--cd); }
+        }
+
+        .cd-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            min-width: 0;
+        }
+
+        .cd-emoji {
+            font-size: 14px;
+            line-height: 1;
+            filter: drop-shadow(0 0 7px var(--glow-b));
+        }
+
+        .cd-label {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: .11em;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cd-when {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: .06em;
+            color: var(--muted);
+            opacity: .6;
+            white-space: nowrap;
+        }
+
+        .cd-days {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+
+        .cd-days b {
+            font-family: var(--mono);
+            font-size: 34px;
+            font-weight: 700;
+            line-height: .95;
+            letter-spacing: -.04em;
+            font-variant-numeric: tabular-nums;
+            color: var(--cd);
+            background: linear-gradient(180deg, var(--text) 18%, var(--cd));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cd-days span {
+            font-family: var(--mono);
+            font-size: 9.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .cd-hms {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            font-family: var(--mono);
+        }
+
+        .cd-hms b {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-hms i {
+            font-style: normal;
+            font-size: 9px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+            opacity: .8;
+        }
+
+        .cd-bar {
+            height: 3px;
+            margin-top: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .07);
+            overflow: hidden;
+        }
+
+        .cd-bar span {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--cd), var(--text));
+            box-shadow: 0 0 10px var(--cd);
+            transition: width .8s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        @media (max-width: 430px) {
+            .cd-when { display: none; }
+            .cd-days b { font-size: 29px; }
+            .countdown-grid { gap: 8px; }
+            .cd-item { padding: 10px 11px 11px; }
+        }
+
         /* ============ АНИМАЦИИ ПОЯВЛЕНИЯ ============ */
         @keyframes fadeInUp {
             0%   { opacity: 0; transform: translateY(18px) scale(.985); }
@@ -1221,6 +1433,7 @@
         }
 
         .header-anim   { animation-delay: .05s; }
+        .cd-anim       { animation-delay: .10s; }
         .terminal-anim { animation-delay: .14s; }
         .btn-anim-1    { animation-delay: .22s; }
         .btn-anim-2    { animation-delay: .28s; }
@@ -1394,6 +1607,51 @@
             </div>
         </div>
 
+        <!-- Отсчёт: Новый год и день рождения -->
+        <section class="countdown-card animate-in cd-anim" id="countdowns" aria-label="Отсчёт">
+            <div class="countdown-head">
+                <h3 data-i18n="cd_title">Отсчёт</h3>
+                <span class="countdown-clock" id="cdClock">--:--:--</span>
+            </div>
+            <div class="countdown-grid">
+                <div class="cd-item ny" id="cdItem-ny">
+                    <div class="cd-top">
+                        <span class="cd-emoji">🎄</span>
+                        <span class="cd-label" data-i18n="cd_ny">Новый год</span>
+                        <span class="cd-when" data-i18n="cd_ny_when">1 января</span>
+                    </div>
+                    <div class="cd-days">
+                        <b data-cd="ny-days">--</b>
+                        <span data-cd="ny-word" data-i18n="cd_day_5">дней</span>
+                    </div>
+                    <div class="cd-hms">
+                        <b data-cd="ny-h">--</b><i data-i18n="cd_h">ч</i>
+                        <b data-cd="ny-m">--</b><i data-i18n="cd_m">м</i>
+                        <b data-cd="ny-s">--</b><i data-i18n="cd_s">с</i>
+                    </div>
+                    <div class="cd-bar"><span data-cd="ny-bar"></span></div>
+                </div>
+
+                <div class="cd-item bd" id="cdItem-bd">
+                    <div class="cd-top">
+                        <span class="cd-emoji">🎂</span>
+                        <span class="cd-label" data-i18n="cd_bd">День рождения</span>
+                        <span class="cd-when" data-i18n="cd_bd_when">24 декабря</span>
+                    </div>
+                    <div class="cd-days">
+                        <b data-cd="bd-days">--</b>
+                        <span data-cd="bd-word" data-i18n="cd_day_5">дней</span>
+                    </div>
+                    <div class="cd-hms">
+                        <b data-cd="bd-h">--</b><i data-i18n="cd_h">ч</i>
+                        <b data-cd="bd-m">--</b><i data-i18n="cd_m">м</i>
+                        <b data-cd="bd-s">--</b><i data-i18n="cd_s">с</i>
+                    </div>
+                    <div class="cd-bar"><span data-cd="bd-bar"></span></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Терминал -->
         <div class="terminal-card animate-in terminal-anim">
             <div class="terminal-header" id="terminal-toggle">
@@ -1555,6 +1813,12 @@
                 cd_ls: "файлы в домашней папке", cd_cat: "прочитать файл (cat bio.txt)",
                 cd_echo: "повторить текст", cd_date: "дата и время", cd_clear: "очистить консоль",
                 cd_sudo: "админ-панель", cd_rm: "а вот это не надо", cd_snake: "сыграть в змейку 🐍",
+                cd_countdown: "отсчёт до НГ и дня рождения",
+
+                cd_title: "Отсчёт", cd_ny: "Новый год", cd_ny_when: "1 января",
+                cd_bd: "День рождения", cd_bd_when: "24 декабря", cd_today: "сегодня!",
+                cd_day_1: "день", cd_day_2: "дня", cd_day_5: "дней",
+                cd_h: "ч", cd_m: "м", cd_s: "с",
 
                 nf_title: "root@lyshkin", nf_os: "ОС", nf_host: "Хост", nf_shell: "Шелл",
                 nf_uptime: "Аптайм", nf_vibe: "Вайб", nf_music: "Музыка", nf_stack: "Стек", nf_res: "Разрешение",
@@ -1615,6 +1879,12 @@
                 cd_ls: "files in home folder", cd_cat: "read a file (cat bio.txt)",
                 cd_echo: "repeat text", cd_date: "date and time", cd_clear: "clear the console",
                 cd_sudo: "admin panel", cd_rm: "don't even try", cd_snake: "play snake 🐍",
+                cd_countdown: "countdown to New Year & birthday",
+
+                cd_title: "Countdown", cd_ny: "New Year", cd_ny_when: "January 1",
+                cd_bd: "Birthday", cd_bd_when: "December 24", cd_today: "today!",
+                cd_day_1: "day", cd_day_2: "days", cd_day_5: "days",
+                cd_h: "h", cd_m: "m", cd_s: "s",
 
                 nf_title: "root@lyshkin", nf_os: "OS", nf_host: "Host", nf_shell: "Shell",
                 nf_uptime: "Uptime", nf_vibe: "Vibe", nf_music: "Music", nf_stack: "Stack", nf_res: "Resolution",
@@ -1824,6 +2094,7 @@
             refreshThemeLabel();
             refreshMusicLabel();
             renderProjects();
+            cdUpdate();
             if (save) {
                 try { localStorage.setItem("lyshkin-lang", currentLang); } catch (e) {}
             }
@@ -2008,13 +2279,124 @@
                 </a>`).join("");
         }
 
+        // ===== ОТСЧЁТ: НОВЫЙ ГОД И ДЕНЬ РОЖДЕНИЯ =====
+        const BIRTHDAY = { month: 12, day: 24 }; // 24 декабря, старт отсчёта в 00:00 по местному времени
+
+        const CD_EVENTS = [
+            { id: "ny", emoji: "🎄", key: "cd_ny", month: 1, day: 1, from: "year" },
+            { id: "bd", emoji: "🎂", key: "cd_bd", month: BIRTHDAY.month, day: BIRTHDAY.day, from: "prev" }
+        ];
+
+        const pad2 = (n) => String(n).padStart(2, "0");
+
+        function cdWord(days) {
+            if (currentLang === "ru") {
+                const a = Math.abs(days) % 100, b = a % 10;
+                if (a > 10 && a < 20) return t("cd_day_5");
+                if (b === 1) return t("cd_day_1");
+                if (b >= 2 && b <= 4) return t("cd_day_2");
+                return t("cd_day_5");
+            }
+            return days === 1 ? t("cd_day_1") : t("cd_day_5");
+        }
+
+        // Возвращает для каждого события: цель, старт полосы прогресса и флаг «этот день наступил»
+        function cdSchedule(now) {
+            return CD_EVENTS.map((ev) => {
+                if (now.getMonth() === ev.month - 1 && now.getDate() === ev.day) {
+                    return {
+                        ev, today: true,
+                        end: new Date(now.getFullYear(), ev.month - 1, ev.day + 1, 0, 0, 0, 0),
+                        start: new Date(now.getFullYear(), ev.month - 1, ev.day, 0, 0, 0, 0)
+                    };
+                }
+                let target = new Date(now.getFullYear(), ev.month - 1, ev.day, 0, 0, 0, 0);
+                if (target.getTime() <= now.getTime()) {
+                    target = new Date(now.getFullYear() + 1, ev.month - 1, ev.day, 0, 0, 0, 0);
+                }
+                const start = ev.from === "year"
+                    ? new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0)
+                    : new Date(target.getFullYear() - 1, ev.month - 1, ev.day, 0, 0, 0, 0);
+                return { ev, today: false, target, start };
+            });
+        }
+
+        function cdSet(prefix, key, value) {
+            const el = document.querySelector('[data-cd="' + prefix + '-' + key + '"]');
+            if (el) el.textContent = value;
+        }
+
+        function cdBar(prefix, pct) {
+            const el = document.querySelector('[data-cd="' + prefix + '-bar"]');
+            if (el) el.style.width = Math.min(100, Math.max(0, pct)).toFixed(2) + "%";
+        }
+
+        function cdUpdate() {
+            const now = new Date();
+            const clock = document.getElementById("cdClock");
+            if (clock) clock.textContent = pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + ":" + pad2(now.getSeconds());
+
+            cdSchedule(now).forEach((d) => {
+                const id = d.ev.id;
+                const item = document.getElementById("cdItem-" + id);
+
+                if (d.today) {
+                    const left = Math.max(0, d.end.getTime() - now.getTime());
+                    if (item) item.classList.add("is-today");
+                    cdSet(id, "days", d.ev.emoji);
+                    cdSet(id, "word", t("cd_today"));
+                    cdSet(id, "h", pad2(Math.floor(left / 3600000)));
+                    cdSet(id, "m", pad2(Math.floor(left / 60000) % 60));
+                    cdSet(id, "s", pad2(Math.floor(left / 1000) % 60));
+                    cdBar(id, ((now.getTime() - d.start.getTime()) / (d.end.getTime() - d.start.getTime())) * 100);
+                    return;
+                }
+
+                if (item) item.classList.remove("is-today");
+                const left = Math.max(0, d.target.getTime() - now.getTime());
+                const days = Math.floor(left / 86400000);
+                cdSet(id, "days", String(days));
+                cdSet(id, "word", cdWord(days));
+                cdSet(id, "h", pad2(Math.floor(left / 3600000) % 24));
+                cdSet(id, "m", pad2(Math.floor(left / 60000) % 60));
+                cdSet(id, "s", pad2(Math.floor(left / 1000) % 60));
+                const total = d.target.getTime() - d.start.getTime();
+                cdBar(id, total > 0 ? ((now.getTime() - d.start.getTime()) / total) * 100 : 0);
+            });
+        }
+
+        function cdText() {
+            const now = new Date();
+            const rows = cdSchedule(now).map((d) => {
+                if (d.today) return d.ev.emoji + " " + t(d.ev.key) + ": " + t("cd_today");
+                const left = Math.max(0, d.target.getTime() - now.getTime());
+                const days = Math.floor(left / 86400000);
+                return d.ev.emoji + " " + t(d.ev.key) + ": " + days + " " + cdWord(days) + " " +
+                    pad2(Math.floor(left / 3600000) % 24) + ":" +
+                    pad2(Math.floor(left / 60000) % 60) + ":" +
+                    pad2(Math.floor(left / 1000) % 60);
+            });
+            return '<div class="term-title">' + t("cd_title") + "</div>" + rows.join("<br>");
+        }
+
+        function cdStart() {
+            cdUpdate();
+            setInterval(cdUpdate, 1000);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", cdStart);
+        } else {
+            cdStart();
+        }
+
         function projectsHTML() {
             const items = PROJECTS.map((p) => `<a href="${p.href}" target="_blank" rel="noopener">${p.name}</a> — ${t(p.key)}`).join("<br>");
             return `<div class="term-title">${t("projects_title")}</div>${items}`;
         }
 
         function helpHTML() {
-            const order = ["about", "whoami", "neofetch", "stack", "projects", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "snake", "clear", "sudo", "rm"];
+            const order = ["about", "whoami", "neofetch", "stack", "projects", "links", "social", "theme", "vibes", "music", "ls", "cat", "echo", "date", "countdown", "snake", "clear", "sudo", "rm"];
             const rows = order
                 .filter((n) => COMMANDS[n])
                 .map((n) => `<span class="k">${n}</span><span class="v">${t(COMMANDS[n].d)}</span>`)
@@ -2089,6 +2471,7 @@
             cat:      { d: "cd_cat", run: (a) => catCmd(a) },
             echo:     { d: "cd_echo", run: (a) => a.join(" ") },
             date:     { d: "cd_date", run: () => new Date().toLocaleString(currentLang === "ru" ? "ru-RU" : "en-GB") },
+            countdown:{ d: "cd_countdown", run: () => { const el = document.getElementById("countdowns"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return cdText(); } },
             projects: { d: "cd_projects", run: () => { const el = document.getElementById("projects"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return projectsHTML(); } },
             snake:    { d: "cd_snake", run: () => startSnake() },
             clear:    { d: "cd_clear", run: () => { stopSnake(true); commandHistory.innerHTML = ""; return ""; } },
