@@ -1476,7 +1476,39 @@
             outline-offset: 2px;
             border-radius: 6px;
         }
-    </style>
+    
+/* ===== CYBERPUNK 3.0 ===== */
+:root { --accent:#55e7ff; --accent-soft:rgba(85,231,255,.13); --accent-2:#c084fc; --glow-a:rgba(157,78,221,.32); --glow-b:rgba(0,224,255,.17); }
+body { background:#070610; }
+body::before { background:radial-gradient(42% 34% at 12% 0%,rgba(147,51,234,.28),transparent 70%),radial-gradient(38% 30% at 92% 8%,rgba(6,182,212,.20),transparent 72%),linear-gradient(180deg,#0d0a1c,#070610 68%); }
+.container { max-width:900px; gap:18px; }
+.header-wrap,.terminal-card,.bio-card,.countdown-card,.projects-card { border-color:rgba(132,105,255,.22); box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 28px rgba(124,58,237,.07); }
+.header-wrap:hover,.terminal-card:hover,.bio-card:hover,.projects-card:hover { border-color:rgba(85,231,255,.42); }
+.avatar-badge { color:#d9c2ff; box-shadow:0 0 22px rgba(168,85,247,.16); }
+.control-btn:hover,.cmd-chip:hover,.snake-again:hover { border-color:var(--accent); color:var(--accent); box-shadow:0 0 16px rgba(85,231,255,.13); }
+.status-indicator { background:rgba(85,231,255,.08); border-color:rgba(85,231,255,.2); }
+.pulse-dot { background:#55e7ff; box-shadow:0 0 9px #55e7ff; }
+.status-text,.terminal-body .prompt,.prompt,.term-grid .k { color:#55e7ff; }
+#commandInput { color:#8df2ff; }
+.history-item.resp { color:#b7a0ff; border-left-color:#9b75ff; }
+.big-button { background:linear-gradient(115deg,rgba(26,18,48,.94),rgba(11,24,39,.94)); border-color:rgba(153,117,255,.22); }
+.big-button:hover { border-color:rgba(85,231,255,.65); box-shadow:0 0 22px rgba(85,231,255,.13),0 0 34px rgba(168,85,247,.13); }
+.skills-tags span { border-color:rgba(85,231,255,.13); }
+.skills-tags span:hover { border-color:rgba(85,231,255,.5); }
+.minona-card { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 230px; align-items:center; gap:18px; overflow:hidden; min-height:230px; padding:22px 24px; border-radius:22px; border:1px solid rgba(85,231,255,.24); background:radial-gradient(70% 120% at 100% 50%,rgba(168,85,247,.19),transparent 72%),linear-gradient(115deg,rgba(17,14,34,.96),rgba(8,20,31,.94)); box-shadow:0 18px 55px rgba(0,0,0,.4),inset 0 0 32px rgba(85,231,255,.025); }
+.minona-card::before { content:"GUEST CHARACTER // 01"; position:absolute; top:13px; right:18px; color:rgba(139,220,255,.5); font:9px var(--mono); letter-spacing:.16em; }
+.minona-copy { position:relative; z-index:1; }
+.minona-kicker { color:#55e7ff; font:10px var(--mono); letter-spacing:.2em; text-transform:uppercase; }
+.minona-card h3 { margin:7px 0 5px; font-size:clamp(22px,4vw,30px); color:#f4edff; }
+.minona-card p { margin:0; max-width:480px; color:#b9b0d1; font-size:13px; }
+.minona-stamp { display:inline-flex; margin-top:14px; padding:6px 10px; border-radius:999px; border:1px solid rgba(192,132,252,.35); background:rgba(168,85,247,.1); color:#d9b8ff; font:10px var(--mono); letter-spacing:.08em; }
+.minona-art { width:100%; max-height:225px; object-fit:contain; align-self:end; filter:drop-shadow(0 0 24px rgba(168,85,247,.22)); animation:minonaFloat 4.5s ease-in-out infinite; }
+@keyframes minonaFloat { 0%,100% { transform:translateY(3px) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
+.page-note { color:rgba(174,157,212,.65); }
+@media(max-width:620px) { .container{max-width:100%;} .minona-card{grid-template-columns:1fr 118px;gap:6px;padding:20px 16px;min-height:190px;} .minona-art{max-height:175px;} .minona-card::before{font-size:7px;top:8px;right:10px;} .minona-card p{font-size:12px;} }
+@media(prefers-reduced-motion:reduce) { .minona-art{animation:none;} }
+
+</style>
 </head>
 <body>
 
@@ -1719,14 +1751,25 @@
             </div>
         </div>
 
-<!-- Кнопки -->
+<!-- Минона: гостевой персонаж -->
+        <section class="minona-card animate-in bio-anim" aria-label="Минона">
+            <div class="minona-copy">
+                <span class="minona-kicker">special guest / streamer vibes</span>
+                <h3>Минона</h3>
+                <p>Особый гость в нашей киберпанк-вселенной. Не миньон — Минона 😎</p>
+                <span class="minona-stamp">● ONLINE IN LYSHKINVERSE</span>
+            </div>
+            <img class="minona-art" src="minona-cyber.png" alt="Минона — киберпанк-маскот">
+        </section>
+
+        <!-- Кнопки -->
         <main class="main-content">
             <a href="https://t.me/+EkeKHs3abK8wOWMy" target="_blank" rel="noopener" class="big-button animate-in btn-anim-1">
                 <div class="button-text">
                     <h2 data-i18n="btn_tg">Telegram Канал</h2>
                     <p data-i18n="btn_tg_sub">Перейти в мой личный канал</p>
                 </div>
-                <div class="button-img"><img src="minion.png" alt="Миньон"></div>
+                <div class="button-img"><img src="minion.png" alt="Минона"></div>
             </a>
 
             <a href="https://t.me/Lyshkincrypto_bot" target="_blank" rel="noopener" class="big-button animate-in btn-anim-2">
@@ -1775,7 +1818,7 @@
             <img src="footer.png" alt="Footer" class="footer-img" id="footerImg">
         </div>
 
-        <div class="page-note">root@lyshkin — build 2.0</div>
+        <div class="page-note">root@lyshkin — build 3.0</div>
     </div>
 
     <!-- Скрипты -->
