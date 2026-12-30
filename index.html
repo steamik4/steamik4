@@ -1508,6 +1508,120 @@ body::before { background:radial-gradient(42% 34% at 12% 0%,rgba(147,51,234,.28)
 @media(max-width:620px) { .container{max-width:100%;} .minona-card{grid-template-columns:1fr 118px;gap:6px;padding:20px 16px;min-height:190px;} .minona-art{max-height:175px;} .minona-card::before{font-size:7px;top:8px;right:10px;} .minona-card p{font-size:12px;} }
 @media(prefers-reduced-motion:reduce) { .minona-art{animation:none;} }
 
+
+
+/* ===== LYSHKIN // WIDE REDESIGN ===== */
+:root {
+    --accent: #70e1a1;
+    --accent-soft: rgba(112,225,161,.14);
+    --accent-2: #a78bfa;
+    --glow-a: rgba(112,225,161,.17);
+    --glow-b: rgba(167,139,250,.15);
+    --card: rgba(15,22,25,.82);
+    --card-solid: #10191b;
+    --border: rgba(151,213,181,.13);
+    --border-strong: rgba(151,225,184,.3);
+    --muted: #9aada5;
+    --tag-bg: rgba(112,225,161,.07);
+    --tag-border: rgba(112,225,161,.15);
+    --button-hover-bg: rgba(112,225,161,.08);
+}
+body { padding: 28px clamp(16px,3vw,48px) 60px; }
+body::before {
+    background:
+      radial-gradient(42% 34% at 8% 0%,rgba(55,180,117,.19),transparent 70%),
+      radial-gradient(38% 30% at 94% 7%,rgba(118,91,190,.16),transparent 72%),
+      linear-gradient(145deg,#0b1412,#080d12 58%,#0a1014);
+}
+body.halloween-theme {
+    --bg:#120c0a; --bg-2:#1d100d; --card:rgba(35,21,17,.86); --card-solid:#231510;
+    --border:rgba(255,154,91,.16); --border-strong:rgba(255,165,94,.36);
+    --text:#fff1e6; --muted:#c39b83; --accent:#ff985c; --accent-soft:rgba(255,152,92,.15);
+    --accent-2:#e8c16c; --glow-a:rgba(255,106,52,.2); --glow-b:rgba(230,161,75,.12);
+    --tag-bg:rgba(255,152,92,.08); --tag-border:rgba(255,152,92,.18); --button-hover-bg:rgba(255,152,92,.09);
+}
+body.newyear-theme {
+    --bg:#08131b; --bg-2:#102433; --card:rgba(15,34,47,.86); --card-solid:#102431;
+    --border:rgba(123,205,238,.16); --border-strong:rgba(140,220,248,.34);
+    --text:#effaff; --muted:#9bb9c8; --accent:#83d9f4; --accent-soft:rgba(131,217,244,.15);
+    --accent-2:#f0d18a; --glow-a:rgba(56,158,213,.2); --glow-b:rgba(244,204,128,.13);
+    --tag-bg:rgba(131,217,244,.08); --tag-border:rgba(131,217,244,.18); --button-hover-bg:rgba(131,217,244,.09);
+}
+.container {
+    max-width: 1240px;
+    display: grid;
+    grid-template-columns: minmax(0,1.08fr) minmax(340px,.92fr);
+    grid-template-areas:
+      "header header"
+      "countdown countdown"
+      "terminal bio"
+      "minona links"
+      "kali kali"
+      "projects projects"
+      "footer footer"
+      "note note";
+    align-items: start;
+    gap: 20px;
+}
+.header-wrap { grid-area:header; border-radius:26px; }
+#countdowns { grid-area:countdown; }
+.terminal-card { grid-area:terminal; min-width:0; }
+.bio-card { grid-area:bio; min-width:0; height:100%; }
+.minona-card { grid-area:minona; min-width:0; grid-template-columns:minmax(0,1fr) 150px; }
+.main-content { grid-area:links; grid-template-columns:1fr; align-content:start; }
+.kali-section { grid-area:kali; }
+.projects-card { grid-area:projects; }
+.footer-wrap { grid-area:footer; }
+.page-note { grid-area:note; }
+.header-img { max-height:310px; object-fit:cover; object-position:center 46%; }
+.header-bar { padding:16px 20px 18px; }
+.header-controls { gap:9px; }
+.control-btn { border-radius:13px; padding:10px 14px; }
+.vibe-picker {
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+    width:100%; padding-top:13px; margin-top:1px;
+    border-top:1px solid var(--border);
+}
+.vibe-picker-label { margin-right:5px; color:var(--muted); font:9px var(--mono); letter-spacing:.16em; }
+.vibe-option {
+    display:inline-flex; align-items:center; gap:7px; padding:7px 12px;
+    color:var(--muted); background:rgba(255,255,255,.025);
+    border:1px solid var(--border); border-radius:999px; cursor:pointer;
+    font:11px var(--mono); transition:all .22s ease;
+}
+.vibe-option span { font-size:13px; }
+.vibe-option:hover { color:var(--text); border-color:var(--border-strong); transform:translateY(-1px); }
+.vibe-option.active { color:var(--accent); background:var(--accent-soft); border-color:var(--accent); box-shadow:0 0 18px var(--accent-soft); }
+.terminal-card,.bio-card,.countdown-card,.projects-card,.minona-card,.big-button {
+    border-radius:22px; box-shadow:0 18px 48px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.025);
+}
+.terminal-card,.bio-card,.countdown-card,.projects-card { padding:22px; }
+.big-button { min-height:104px; padding:16px; }
+.main-content .big-button { width:100%; }
+.projects-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.project { padding:18px; border-radius:17px; }
+.minona-card { min-height:245px; }
+.page-note { text-align:center; }
+@media (max-width:900px) {
+  .container { max-width:760px; grid-template-columns:1fr; grid-template-areas:"header" "countdown" "terminal" "bio" "minona" "links" "kali" "projects" "footer" "note"; }
+  .main-content { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .projects-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .minona-card { grid-template-columns:minmax(0,1fr) 180px; }
+}
+@media (max-width:640px) {
+  body { padding:14px 12px 42px; }
+  .container { gap:13px; }
+  .header-img { max-height:180px; }
+  .header-bar { padding:13px; }
+  .vibe-picker { gap:6px; }
+  .vibe-picker-label { width:100%; }
+  .vibe-option { padding:7px 10px; font-size:10px; }
+  .terminal-card,.bio-card,.countdown-card,.projects-card { padding:16px; }
+  .main-content,.projects-grid { grid-template-columns:1fr; }
+  .minona-card { grid-template-columns:minmax(0,1fr) 118px; min-height:190px; }
+}
+@media (prefers-reduced-motion:reduce) { .vibe-option { transition:none; } }
+
 </style>
 </head>
 <body>
@@ -1635,6 +1749,12 @@ body::before { background:radial-gradient(42% 34% at 12% 0%,rgba(147,51,234,.28)
                         <span>🌐</span>
                         <span id="langText">EN</span>
                     </button>
+                </div>
+                <div class="vibe-picker" aria-label="Выбор оформления">
+                    <span class="vibe-picker-label">ВЫБЕРИ ВАЙБ</span>
+                    <button class="vibe-option active" type="button" data-vibe="0"><span>✦</span> Cyber</button>
+                    <button class="vibe-option" type="button" data-vibe="1"><span>☾</span> Halloween</button>
+                    <button class="vibe-option" type="button" data-vibe="2"><span>❄</span> New Year</button>
                 </div>
             </div>
         </div>
@@ -2077,6 +2197,11 @@ body::before { background:radial-gradient(42% 34% at 12% 0%,rgba(147,51,234,.28)
             themeText.textContent = t("vibe") + ": " + t(THEMES[themeIndex].key);
             themeToggle.querySelector("span").textContent = THEMES[themeIndex].icon;
             themeToggle.classList.toggle("active", themeIndex !== 0);
+            document.querySelectorAll(".vibe-option").forEach((button) => {
+                const selected = Number(button.dataset.vibe) === themeIndex;
+                button.classList.toggle("active", selected);
+                button.setAttribute("aria-pressed", String(selected));
+            });
         }
 
         function applyTheme(index) {
@@ -2098,6 +2223,9 @@ body::before { background:radial-gradient(42% 34% at 12% 0%,rgba(147,51,234,.28)
         }
 
         themeToggle.addEventListener("click", () => applyTheme(themeIndex + 1));
+        document.querySelectorAll(".vibe-option").forEach((button) => {
+            button.addEventListener("click", () => applyTheme(Number(button.dataset.vibe)));
+        });
 
         // ===== ЧАСТИЦЫ =====
         const weatherContainer = document.getElementById("weatherContainer");
